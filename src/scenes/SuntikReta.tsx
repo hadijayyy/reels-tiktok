@@ -655,7 +655,7 @@ const S12: React.FC = () => {
       <Kamar night={false} />
       <Bin at={[0.85, 0, 0.35]} />
       {toss < 1 ? <Vial at={[vx, vy, vz]} s={2.4} label="riset" tilt={toss * 200} /> : null}
-      <Toon who={SITI} x={-0.15} z={-0.55} pose={f < c2 ? {...P.think(t, 3), lookY: 0.7, lookX: 0.5} : f < c2 + 16 ? P.push(t, 3) : P.hips(t, 3)} expr={f < c2 ? "think" : "smug"} />
+      {f >= c1 && f < c2 ? null : <Toon who={SITI} x={-0.15} z={-0.55} pose={f < c2 ? {...P.think(t, 3), lookY: 0.7, lookX: 0.5} : f < c2 + 16 ? P.push(t, 3) : P.hips(t, 3)} expr={f < c2 ? "think" : "smug"} />}
       <Fx kind="lines" at={[0.6, 0.9, 0.3]} size={0.4} k={toss > 0 && toss < 1 ? toss : 0} />
       <Fx kind="star" at={[0.85, 0.6, 0.35]} size={0.25} k={pop(f, c2 + 14)} />
     </Stage>
