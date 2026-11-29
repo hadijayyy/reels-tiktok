@@ -130,7 +130,8 @@ const Suitcase: React.FC<{at: V3; open: number}> = ({at, open}) => {
         ? Array.from({length: 10}, (_, i) => <Vial key={i} at={[-0.3 + (i % 5) * 0.15, 0.12, i < 5 ? -0.09 : 0.1]} s={1.5} />)
         : null}
       <group position={[0, 0.12, -0.25]} rotation={[(a * Math.PI) / 180, 0, 0]}>
-        <Box at={[0, 0, 0.25]} size={[0.8, 0.05, 0.5]} surf={shell} tilt={[0, 0, 0]} />
+        <Box at={[0, 0, 0.25]} size={[0.8, 0.05, 0.5]} surf={shell} />
+        <Box at={[0, 0.05, 0.25]} size={[0.74, 0.006, 0.44]} surf={{c: "#5a2f3a", tex: "cloth", tile: 0.3}} ink={false} />
       </group>
     </group>
   );
@@ -204,6 +205,8 @@ const Car: React.FC<{at: V3; hood: number; c?: string; rot?: number}> = ({at, ho
       <Box at={[0, 0.64, -0.25]} size={[0.92, 0.42, 1.1]} surf={body} />
       <Box at={[0, 0.69, 0.31]} size={[0.84, 0.32, 0.02]} surf={{c: "#a9dcf3", glow: 0.15}} ink={false} />
       <Box at={[0, 0.5, 0.75]} size={[0.86, 0.15, 0.6]} surf={{c: "#1a1b20"}} ink={false} />
+      <Box at={[0.47, 0.7, -0.25]} size={[0.02, 0.28, 0.9]} surf={{c: "#a9dcf3", glow: 0.15}} ink={false} />
+      <Box at={[-0.47, 0.7, -0.25]} size={[0.02, 0.28, 0.9]} surf={{c: "#a9dcf3", glow: 0.15}} ink={false} />
       {[[-0.5, 0.75], [0.5, 0.75], [-0.5, -0.75], [0.5, -0.75]].map(([x, z]) => (
         <Cyl key={`${x}${z}`} at={[x + (x > 0 ? -0.06 : 0.06), 0.24, z]} r={0.24} h={0.14} surf={tyre} rot={[0, 0, 90]} />
       ))}
@@ -413,8 +416,8 @@ const S1: React.FC = () => {
       cam={[
         cam([0.25, 1.45, 3.4], [0.0, 1.2, -0.3], 0),
         cam([0.18, 1.35, 2.7], [0.02, 1.05, -0.2], c2 - 2, "io"),
-        cam([0.18, 0.98, 0.72], [0.16, 0.9, 0.12], c2, "cut", 34),
-        cam([0.17, 0.97, 0.55], [0.16, 0.9, 0.12], len, "out", 30),
+        cam([0.18, 0.95, 0.78], [0.16, 0.85, 0.12], c2, "cut", 34),
+        cam([0.17, 0.94, 0.62], [0.16, 0.85, 0.12], len, "out", 30),
       ]}
     >
       <Kamar />
@@ -433,14 +436,14 @@ const S2: React.FC = () => {
   const c2 = cueAt(2);
   const open = prog(f, 0, 14);
   const w1 = lerp(-0.7, -0.45, prog(f, c2 - 6, c2 + 24, (v) => v));
-  const w2 = lerp(-0.85, -0.68, prog(f, c2, c2 + 24, (v) => v));
+  const w2 = lerp(-0.92, -0.8, prog(f, c2, c2 + 24, (v) => v));
   return (
     <Stage look="kartun" light="malam" hand={0.03} cam={[cam([0.05, 1.7, 5.0], [-0.05, 1.1, -0.3], 0), cam([0.1, 1.6, 4.5], [-0.05, 1.05, -0.3], c2, "io"), cam([-0.05, 1.85, 5.6], [-0.1, 1.0, -0.3], len, "io")]}>
       <Gang />
       <Suitcase at={[0.3, 0.7, -0.15]} open={open} />
       <Toon who={PENJUAL} x={0.3} z={-0.75} pose={f < c2 ? P.talk(t, 11) : {...P.idle(t, 11), armL: [60, 30], armR: [70, 20]}} expr="smug" />
       <Toon who={PEMBELI1} x={w1} z={-0.35} facing={1} pose={w1 < -0.46 ? P.walk(t, 0.5) : P.idle(t, 21)} expr="happy" />
-      <Toon who={PEMBELI2} x={w2} z={-0.8} facing={1} pose={w2 < -0.69 ? P.walk(t, 0.5) : P.idle(t, 22)} expr="neutral" />
+      <Toon who={PEMBELI2} x={w2} z={-1.25} facing={1} pose={w2 < -0.81 ? P.walk(t, 0.5) : P.idle(t, 22)} expr="neutral" />
       <Fx kind="glow" at={[0.3, 0.9, -0.15]} size={0.9} k={open * 0.35} color="#9ec8ff" />
     </Stage>
   );
@@ -452,13 +455,13 @@ const S3: React.FC = () => {
   const {len, cueAt} = useScene();
   const c2 = cueAt(2);
   const k = prog(f, c2, c2 + 24);
-  const belly = 0.9 - Math.round(k * 4) * 0.2;
+  const belly = 1 - Math.round(k * 4) * 0.25;
   return (
     <Stage look="kartun" light="dalam" cam={[cam([0.3, 1.35, 4.1], [-0.05, 1.05, 0], 0), cam([0.15, 1.3, 3.6], [-0.05, 1.05, 0], len)]}>
       <Klinik />
-      <Scale at={[0, 0, 0.15]} needle={lerp(40, -30, k) + Math.sin(t * 9) * (1 - k) * 3} />
-      <Toon who={{...PESERTA, belly}} x={0} z={0.1} y={0.12} pose={f < c2 ? {...P.idle(t, 2), lookY: 0.8} : P.cheer(t, 2)} expr={f < c2 ? "nervous" : "joy"} shadow={false} />
-      <Label3D text="-24%" at={[-0.45, 1.6, 0.1]} size={0.22} k={pop(f, c2 + 10)} bg="#5aa38a" />
+      <Scale at={[0.15, 0, 0.15]} needle={lerp(40, -30, k) + Math.sin(t * 9) * (1 - k) * 3} />
+      <Toon who={{...PESERTA, belly}} x={0.15} z={0.1} y={0.12} pose={f < c2 ? {...P.idle(t, 2), lookY: 0.8} : P.cheer(t, 2)} expr={f < c2 ? "nervous" : "joy"} shadow={false} />
+      <Label3D text="-24%" at={[-0.48, 1.6, 0.1]} size={0.2} k={pop(f, c2 + 10)} bg="#5aa38a" />
     </Stage>
   );
 };
@@ -526,13 +529,13 @@ const S6: React.FC = () => {
     <Stage
       look="kartun"
       light="malam"
-      cam={[cam([0.25, 1.5, 2.6], [0.25, 1.2, -0.4], 0), cam([0.3, 1.45, 2.2], [0.25, 1.15, -0.4], c2 - 2), cam([0.32, 0.88, 0.55], [0.3, 0.8, -0.05], c2, "cut", 34), cam([0.31, 0.87, 0.42], [0.3, 0.8, -0.05], len, "out", 30)]}
+      cam={[cam([0.25, 1.5, 2.6], [0.25, 1.2, -0.4], 0), cam([0.3, 1.45, 2.2], [0.25, 1.15, -0.4], c2 - 2), cam([0.32, 0.86, 0.6], [0.3, 0.79, -0.05], c2, "cut", 34), cam([0.31, 0.85, 0.48], [0.3, 0.79, -0.05], len, "out", 30)]}
     >
       <Gang />
       <Box at={[0.3, 0.7, -0.15]} size={[0.6, 0.02, 0.4]} surf={{c: "#5a2f3a", tex: "cloth", tile: 0.3}} ink={false} />
       <Vial at={[0.3, 0.72, -0.05]} s={2.4} label="riset" sticker={prog(f, c1 + 6, c2 - 4)} />
       {f < c2 ? <Toon who={PENJUAL} x={0.1} z={-0.6} pose={f < c1 ? P.talk(t, 11) : {...P.idle(t, 11), armR: [62, 40], lookY: 0.8, lookX: 0.4}} expr="smug" /> : null}
-      <Fx kind="star" at={[0.3, 0.9, 0.02]} size={0.12} k={pop(f, c2 + 2)} />
+      <Fx kind="star" at={[0.39, 0.86, 0.0]} size={0.05} k={pop(f, c2 + 2)} />
     </Stage>
   );
 };
@@ -587,7 +590,7 @@ const S9: React.FC = () => {
   const c2 = cueAt(2);
   const hood = prog(f, c2 - 4, c2 + 10);
   return (
-    <Stage look="kartun" light="malam" cam={[cam([0.0, 1.9, 5.6], [0.1, 0.95, -0.8], 0), cam([-0.1, 1.8, 4.9], [0.05, 0.95, -0.8], c2 - 2, "io"), cam([0.15, 2.15, -0.15], [0.15, 0.6, -1.3], c2, "cut", 40), cam([0.15, 2.0, -0.3], [0.15, 0.6, -1.3], len, "out", 38)]}>
+    <Stage look="kartun" light="malam" cam={[cam([0.0, 2.5, 5.6], [0.15, 0.9, -0.9], 0), cam([-0.1, 2.3, 4.9], [0.1, 0.9, -0.9], c2 - 2, "io"), cam([0.15, 2.15, -0.15], [0.15, 0.6, -1.3], c2, "cut", 40), cam([0.15, 2.0, -0.3], [0.15, 0.6, -1.3], len, "out", 38)]}>
       <Parkir hood={hood} />
       {f < c2 ? <Toon who={PENJUAL} x={0.45} z={-0.3} pose={f < c1 ? {...P.wave(t, 11)} : P.talk(t, 11)} expr="smug" facing={-1} /> : null}
       {f < c2 ? <Toon who={SITI} x={-0.45} z={0.2} facing={1} pose={P.think(t, 3)} expr="think" /> : null}
@@ -607,12 +610,12 @@ const S10: React.FC = () => {
   const wDiare = words[2] ?? c1 + 42;
   const expr = f < c1 ? "neutral" : f < wMuntah ? "nervous" : f < wDiare ? "sad" : "tired";
   return (
-    <Stage look="kartun" light="dalam" hand={0.025} cam={[cam([0.0, 1.5, 4.0], [-0.1, 1.2, -0.3], 0), cam([0.2, 1.48, 3.4], [0.05, 1.3, -0.1], c1, "cut"), cam([0.15, 1.45, 3.0], [0.05, 1.3, -0.1], len)]}>
+    <Stage look="kartun" light="dalam" hand={0.025} cam={[cam([0.0, 1.5, 4.0], [-0.1, 1.2, -0.3], 0), cam([0.1, 1.48, 3.5], [-0.05, 1.3, -0.1], c1, "cut"), cam([0.0, 1.45, 3.35], [-0.08, 1.3, -0.1], len)]}>
       <Klinik />
-      <Toon who={DOKTER} x={-0.35} z={-0.8} pose={P.talk(t, 7, f < c1 ? 1 : 0)} item="paper" expr="neutral" />
-      <Toon who={PESERTA} x={0.15} z={0} pose={f < wMual ? P.idle(t, 2) : {...P.slump(t, 2), lean: Math.sin(t * 5) * 3}} expr={expr} />
-      <Fx kind="drop" at={[0.4, 1.75, 0.05]} size={0.2} k={f > wMual ? ((t * 1.6) % 1) : 0} />
-      <Fx kind="lines" at={[0.1, 1.55, 0.05]} size={0.5} k={f > wMuntah ? ((t * 2) % 1) : 0} spin={Math.PI / 2} />
+      <Toon who={DOKTER} x={-0.48} z={-0.85} pose={P.talk(t, 7, f < c1 ? 1 : 0)} item="paper" expr="neutral" />
+      <Toon who={PESERTA} x={0.08} z={0} pose={f < wMual ? P.idle(t, 2) : {...P.slump(t, 2), lean: Math.sin(t * 5) * 3}} expr={expr} />
+      <Fx kind="drop" at={[0.42, 1.75, 0.05]} size={0.2} k={f > wMual ? ((t * 1.6) % 1) : 0} />
+      <Fx kind="lines" at={[0.12, 1.55, 0.05]} size={0.5} k={f > wMuntah ? ((t * 2) % 1) : 0} spin={Math.PI / 2} />
     </Stage>
   );
 };
@@ -626,8 +629,8 @@ const S11: React.FC = () => {
     <Stage look="kartun" light="senja" cam={[cam([0.05, 1.55, 4.6], [-0.05, 1.15, -0.3], 0), cam([0.0, 1.5, 3.9], [-0.05, 1.15, -0.3], len)]}>
       <Klinik sunset />
       <Table at={[0, 0, -0.4]} w={1.2} d={0.6} surf={{c: "#f2f4f5"}} />
-      <Toon who={DOKTER} x={0.22} z={-0.85} facing={-1} pose={f < c2 ? P.talk(t, 7) : {...P.idle(t, 7), armR: [80, 10]}} item={f < c2 ? "none" : "paper"} expr="happy" />
-      <Toon who={SITI} x={-0.32} z={0.15} facing={1} pose={f < c2 + 10 ? P.idle(t, 3) : P.hold(t, 3)} item={f < c2 + 10 ? "none" : "paper"} expr={f < c2 ? "neutral" : "happy"} />
+      <Toon who={DOKTER} x={0.32} z={-0.85} facing={-1} pose={f < c2 ? P.talk(t, 7) : {...P.idle(t, 7), armR: [80, 10]}} item={f < c2 ? "none" : "paper"} expr="happy" />
+      <Toon who={SITI} x={-0.36} z={0.15} facing={1} pose={f < c2 + 10 ? P.idle(t, 3) : P.hold(t, 3)} item={f < c2 + 10 ? "none" : "paper"} expr={f < c2 ? "neutral" : "happy"} />
       <Fx kind="heart" at={[-0.1, 1.95, 0]} size={0.32} k={pop(f, c2 + 12)} />
     </Stage>
   );
@@ -647,7 +650,7 @@ const S12: React.FC = () => {
     <Stage
       look="kartun"
       light="senja"
-      cam={[cam([0.25, 1.45, 3.2], [0.1, 1.1, -0.2], 0), cam([0.2, 0.98, 0.72], [0.16, 0.9, 0.12], c1, "cut", 34), cam([0.2, 0.97, 0.6], [0.16, 0.9, 0.12], c2 - 1, "out", 32), cam([0.3, 1.5, 3.4], [0.2, 1.1, -0.1], c2, "cut"), cam([0.2, 2.4, 6.0], [0.1, 1.2, -0.6], len, "io")]}
+      cam={[cam([0.25, 1.45, 3.2], [0.1, 1.1, -0.2], 0), cam([0.2, 0.95, 0.78], [0.16, 0.85, 0.12], c1, "cut", 34), cam([0.2, 0.94, 0.66], [0.16, 0.85, 0.12], c2 - 1, "out", 32), cam([0.3, 1.5, 3.4], [0.2, 1.1, -0.1], c2, "cut"), cam([0.2, 2.4, 6.0], [0.1, 1.2, -0.6], len, "io")]}
     >
       <Kamar night={false} />
       <Bin at={[0.85, 0, 0.35]} />
