@@ -240,7 +240,7 @@ Skenario hipotesis, bukan prediksi atau saran investasi (label "BUKAN SARAN INVE
 
 Properti baru: `src/environment/BitcoinProps.tsx` (koin "B" generik tanpa logo, mesin tambang, grafik anjlok, emas batangan, toples).
 
-## Video: "Suntik Reta: Labelnya Bilang Bukan untuk Manusia" (kartun 3D, topik viral, kesehatan)
+## Video: "Suntik Reta: Labelnya Bilang Bukan untuk Manusia" (59 detik, kartun 3D, topik viral, kesehatan)
 
 Hasil jadi: [`out/reta.mp4`](out/reta.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
 [`scripts/narasi/reta-copy.md`](scripts/narasi/reta-copy.md). Topik viral 28 Nov 2026 (detikHealth: suntik diet
