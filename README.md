@@ -240,6 +240,25 @@ Skenario hipotesis, bukan prediksi atau saran investasi (label "BUKAN SARAN INVE
 
 Properti baru: `src/environment/BitcoinProps.tsx` (koin "B" generik tanpa logo, mesin tambang, grafik anjlok, emas batangan, toples).
 
+## Video: "Suntik Reta: Labelnya Bilang Bukan untuk Manusia" (kartun 3D, topik viral, kesehatan)
+
+Hasil jadi: [`out/reta.mp4`](out/reta.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
+[`scripts/narasi/reta-copy.md`](scripts/narasi/reta-copy.md). Topik viral 28 Nov 2026 (detikHealth: suntik diet
+"Reta" diburu di pasar gelap), formula "fakta mengejutkan", gaya `kartun` 3D.
+
+| Adegan | Isi |
+|---|---|
+| 1-2. Hook | Siti membuka paket: botol berlabel "NOT FOR HUMAN USE"; penjual di gang malam membuka koper penuh botol |
+| 3-4. Kenapa diburu | Uji klinis: bobot turun 24 %; meniru tiga hormon, salah satunya hormon kenyang |
+| 5-6. Masalahnya | Belum disetujui di negara mana pun; penjual menempel label "research only" |
+| 7-8. Isi botol | Lab Australia: nol retatrutide, obat lain 8x lebih pekat, pemakainya dirawat |
+| 9. Analogi | Beli mobil belum lulus uji tabrak dari orang di parkiran: kapnya dibuka, mesinnya kosong |
+| 10-11. Jalan aman | Yang asli pun masih diuji (mual, muntah, diare); obat berizin lewat dokter |
+| 12. Penutup | Baca labelnya; botol dibuang ke tempat sampah |
+
+Properti baru (di file adegan): botol suntik dengan label kanvas, koper, globe, alat analisis lab dengan layar grafik,
+mobil dengan kap yang terbuka, timbangan dengan jarum bergerak.
+
 ## Video: "Lemak yang Sembunyi di Balik Perutmu" (62 detik, kartun 3D, kesehatan)
 
 Hasil jadi: [`out/visceral.mp4`](out/visceral.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
