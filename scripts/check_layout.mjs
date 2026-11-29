@@ -192,7 +192,12 @@ for (let k = 0; k < rows.length; k += 3) {
   if (!files.length) continue;
   const sheet = `${out}/sheet_${sheets.length}.png`;
   const ins = files.flatMap((f) => ["-i", f]);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...ins, "-filter_complex", files.length > 1 ? `vstack=inputs=${files.length}` : "null", sheet]);
+  // rows can hold different numbers of stills (probe adds some): pad every row to the widest before stacking
+  const most = Math.max(...chunk.map(([, frames]) => frames.length));
+  const wide = most * Math.round(1080 * scale);
+  const pads = files.map((_, i) => `[${i}]pad=${wide}:ih:0:0:black[p${i}]`).join(";");
+  const filter = files.length > 1 ? `${pads};${files.map((_, i) => `[p${i}]`).join("")}vstack=inputs=${files.length}` : "null";
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...ins, "-filter_complex", filter, sheet]);
   sheets.push({sheet, scenes: chunk.map(([s]) => s)});
 }
 sheets.forEach((s) => console.log(`${s.sheet}  scenes ${s.scenes.join(", ")}`));

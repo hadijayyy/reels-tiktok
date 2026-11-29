@@ -53,7 +53,7 @@ Kontras: dua shot berurutan jangan sama ukuran/sudut/terangnya.
   (helm), `bos` (topi tinggi), `prajurit`, `raja`, `petani` (caping). Tokoh baru: objek `Who`
   `{name, skin (SKIN.light|tan|brown|dark|yellow), shirt, pants, shoes, hair: none|short|spiky|curly|long|bun|side, hairColor,
   hat: none|peci|cap|hijab|helmet|tophat|straw|crown|bearskin, hatColor, beard, moustache, glasses, tie, skirt, apron, sash,
-  build: adult|kid|stout|tall, seed}`. Tokoh sama = objek `Who` sama di semua adegan (kontinuitas).
+  build: adult|kid|stout|tall, belly (0..1 perut buncit), tape (meteran di pinggang), stetho (stetoskop), seed}`. Tokoh sama = objek `Who` sama di semua adegan (kontinuitas).
 - **Ekspresi** `expr`: `neutral happy joy shock scared angry sad smug think determined tired nervous`.
 - **Pose** `P.*(t, seed)`: `idle talk walk(t, speed) run point wave cheer think shrug hold lift pull push scared
   facepalm crossed hips sit slump jump(t, k)`. `blend(a, b, k)` untuk transisi pose dalam 4-8 frame.
@@ -113,6 +113,10 @@ adalah kesalahan paling sering di referensi.
 - **Punchline benda (kempot, pecah, tumbuh)**: kamera jangan terlalu dekat; seluruh benda harus terlihat sebelum
   dan sesudah berubah, efek (`bang`, `lines`) di dalam bingkai. Ubah bentuk minimal 40 % supaya terbaca di HP.
 - **Lampu harus menempel pada sesuatu** (tiang, braket di dinding, meja); bola cahaya melayang terlihat seperti bug.
+- **Layar/papan informasi + dua tokoh tidak muat berdampingan** di bingkai 9:16: gantung layar TINGGI di dinding
+  belakang, di atas kepala tokoh (ruang vertikal masih banyak), bukan di samping mereka (video lemak visceral).
+- **Layar yang isinya berubah** (rontgen, grafik, HP): gambar sendiri di kanvas seperti `XRay` di
+  `src/scenes/LemakVisceral.tsx` (canvas + `CanvasTexture` + `MeshBasicMaterial`, kembalikan `null` saat probe).
 - **Bayangan tembok/gedung** saat `senja` (matahari rendah) bisa menggelapkan seluruh tanah: putar `sun` ke belakang kamera.
 - **Teks kanvas sebelum font termuat**: `Board`, `Sign`, `Label3D` menunggu font Inter otomatis; teks buatan sendiri
   di kanvas juga harus memakai `fontReady()` di kunci cache.

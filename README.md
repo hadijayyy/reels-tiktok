@@ -240,6 +240,22 @@ Skenario hipotesis, bukan prediksi atau saran investasi (label "BUKAN SARAN INVE
 
 Properti baru: `src/environment/BitcoinProps.tsx` (koin "B" generik tanpa logo, mesin tambang, grafik anjlok, emas batangan, toples).
 
+## Video: "Lemak yang Sembunyi di Balik Perutmu" (62 detik, kartun 3D, kesehatan)
+
+Hasil jadi: [`out/visceral.mp4`](out/visceral.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
+[`scripts/narasi/visceral-copy.md`](scripts/narasi/visceral-copy.md). Dari teks pembuka user tentang lemak visceral
+(formula "fakta mengejutkan", gaya `kartun` 3D).
+
+| Adegan | Isi |
+|---|---|
+| 1-3. Hook | Pak Dar berperut buncit di ruang praktik; layar rontgen kartun: lemak subkutan (bisa dicubit) vs lemak yang membungkus hati dan usus |
+| 4-6. Bahaya | Lemak visceral ±10 % lemak tubuh, asam lemak mengalir ke hati, kebal insulin, jalan menuju diabetes tipe 2 |
+| 7. Analogi | Rumah yang sampahnya bukan di teras tapi menumpuk di dapur |
+| 8. Twist | Orang kurus pun bisa punya: kurus di luar, gendut di dalam |
+| 9. Cara cek | Lingkar perut: pria > 90 cm, wanita > 80 cm |
+| 10-11. Kabar baik | Empat minggu bersepeda memangkas 12 % lemak visceral, berat badan tidak berubah |
+| 12. Penutup | Jangan cuma lihat timbangan, ukur perutmu |
+
 ## Video: "Bagaimana Kalau Jakarta Tenggelam di Tahun 2050?" (59 detik, kartun 3D, sains lingkungan)
 
 Hasil jadi: [`out/jakarta.mp4`](out/jakarta.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
@@ -313,6 +329,7 @@ npm run render -- TransferRahasia out/transfer.mp4
 npm run render -- TukangParkir out/parkir.mp4
 npm run render -- KartunDemo out/kartun-demo.mp4 --gl=swangle
 node scripts/render_parts.mjs JakartaTenggelam jakarta --gl swangle
+node scripts/render_parts.mjs LemakVisceral visceral --gl swangle
 ```
 
 Adegan ada di `src/scenes/KenapaKitaButuhTidur.tsx`. Panjang adegan dan waktu caption ada di

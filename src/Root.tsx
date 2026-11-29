@@ -21,6 +21,7 @@ import {ROKET_FRAMES, RoketGagal} from "./scenes/RoketGagal";
 import {BITCOIN_FRAMES, BitcoinNol} from "./scenes/BitcoinNol";
 import {DEMO_FRAMES, KartunDemo} from "./scenes/KartunDemo";
 import {JAKARTA_FRAMES, JakartaTenggelam} from "./scenes/JakartaTenggelam";
+import {LemakVisceral, VISCERAL_FRAMES} from "./scenes/LemakVisceral";
 import {FPS, H, W} from "./styles/palette";
 
 // Render with: npx remotion render src/index.ts <Id> out/<name>.mp4
@@ -205,6 +206,15 @@ export const Root: React.FC = () => (
       width={W}
       height={H}
       defaultProps={{narration: "audio/jakarta.mp3"}}
+    />
+    <Composition
+      id="LemakVisceral"
+      component={LemakVisceral}
+      durationInFrames={VISCERAL_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{narration: "audio/visceral.mp3"}}
     />
     <Composition id="KartunDemo" component={KartunDemo} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
   </>

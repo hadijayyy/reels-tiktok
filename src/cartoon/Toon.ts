@@ -51,6 +51,9 @@ export type Who = {
   skirt?: string;
   apron?: string;
   sash?: string; // a diagonal band across the chest (uniforms)
+  belly?: number; // 0..1 a round belly over the lower torso (0.4 chubby, 1 big)
+  tape?: boolean; // a yellow measuring tape around the waist (over the belly)
+  stetho?: boolean; // a stethoscope round the neck (doctors)
   build?: Build;
   seed?: number;
 };
@@ -739,6 +742,68 @@ export const drawToon = (g: G, who: Who, pose: Pose, expr: Expr, facing: 1 | -1 
     g.fill();
     g.strokeStyle = INK;
     g.lineWidth = 6;
+    g.stroke();
+  }
+
+  // belly, tape, stethoscope (over the torso, under the arms)
+  const bel = who.belly ?? 0;
+  const bcy = hipY - b.th * 0.2;
+  const brx = tw * (0.5 + 0.38 * bel);
+  const bry = b.th * (0.28 + 0.14 * bel);
+  if (bel > 0) {
+    g.save();
+    g.beginPath();
+    g.ellipse(CX, bcy, brx, bry, 0, 0, Math.PI * 2);
+    g.fillStyle = who.shirt;
+    g.fill();
+    g.clip();
+    g.fillStyle = who.skirt ?? who.pants;
+    g.fillRect(CX - brx - 5, bcy + bry * 0.55, brx * 2 + 10, bry);
+    stroke(g, [[CX - brx, bcy + bry * 0.55], [CX + brx, bcy + bry * 0.55]], 7);
+    g.fillStyle = "rgba(40,20,40,0.13)";
+    g.beginPath();
+    g.ellipse(CX + brx * 0.35, bcy + bry * 0.25, brx * 0.8, bry * 0.85, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "rgba(255,255,255,0.22)";
+    g.beginPath();
+    g.ellipse(CX - brx * 0.35, bcy - bry * 0.35, brx * 0.32, bry * 0.22, -0.3, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    g.strokeStyle = INK;
+    g.lineWidth = LINE;
+    g.beginPath();
+    g.ellipse(CX, bcy, brx, bry, 0, 0, Math.PI * 2);
+    g.stroke();
+    dot(g, [CX + 4, bcy + bry * 0.18], 5);
+  }
+  if (who.tape) {
+    const ty = bel > 0 ? bcy + bry * 0.1 : hipY - b.th * 0.3;
+    const tx = bel > 0 ? brx * 0.99 : tw * 0.52;
+    const curve: Pt[] = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = Math.PI - (i / 16) * Math.PI;
+      curve.push([CX + Math.cos(a) * tx, ty + Math.sin(a) * (bel > 0 ? bry * 0.22 : 10)]);
+    }
+    stroke(g, curve, 26, INK);
+    stroke(g, curve, 18, "#f2c236");
+    for (let i = 1; i < 16; i++) stroke(g, [[curve[i][0], curve[i][1] - 6], [curve[i][0], curve[i][1] + (i % 4 ? 0 : 5)]], 3, INK);
+  }
+  if (who.stetho) {
+    g.lineCap = "round";
+    const sp: Pt[] = [];
+    for (let i = 0; i <= 12; i++) {
+      const a = (i / 12) * Math.PI;
+      sp.push([CX - Math.cos(a) * 40, neckY + 6 + Math.sin(a) * b.th * 0.38]);
+    }
+    stroke(g, sp, 13, INK);
+    stroke(g, sp, 7, "#9aa3ad");
+    stroke(g, [[CX + 40, neckY + 6], [CX + 52, neckY + b.th * 0.5]], 9, INK);
+    g.fillStyle = "#c8ced6";
+    g.strokeStyle = INK;
+    g.lineWidth = 6;
+    g.beginPath();
+    g.arc(CX + 52, neckY + b.th * 0.5 + 14, 15, 0, Math.PI * 2);
+    g.fill();
     g.stroke();
   }
 
