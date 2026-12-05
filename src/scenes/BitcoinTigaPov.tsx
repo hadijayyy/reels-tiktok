@@ -335,8 +335,8 @@ const S1: React.FC = () => {
   const crash = prog(f, 0, cueAt(1) + 6, (v) => v);
   return (
     <Stage look="kartun" light="malam" shake={[[cueAt(0) + 20, 0.4]]} cam={[cam([0.0, 1.6, 2.4], [0, 2.55, -4.2], 0, undefined, 46), cam([0.0, 1.7, 1.2], [0, 2.6, -4.2], len, "out", 40)]}>
-      <Kota chart={{mode: "red", k: 0.35 + 0.65 * crash}} />
-      <Label3D text="-16%" at={[-0.15, 3.1, -3.9]} size={0.36} k={pop(f, cueAt(0) + 18)} bg="#d83a32" />
+      <Kota chart={{mode: "red", k: 0.6 + 0.4 * crash}} />
+      <Label3D text="-16%" at={[-0.15, 3.1, -3.9]} size={0.36} k={pop(f, -12)} bg="#d83a32" />
     </Stage>
   );
 };
