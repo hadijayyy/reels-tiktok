@@ -1,0 +1,23 @@
+# Lo bisa benar soal Bitcoin, tapi tetap bangkrut. Naskah dari user; satu baris = satu adegan, | = frasa caption.
+# Hook
+Ada satu hal yang ironis|dari dunia kripto.
+Lo bisa *benar*|{Bitcoin=Bitkoin} bakal naik lima tahun lagi,|tapi tetap kehilangan|*seluruh modal* lo hari ini.
+# POV 1: trader leverage
+Bayangin seorang {trader=treder}|punya modal {US$1.000=seribu dolar}.
+Dia pakai {leverage=leverej} *sepuluh kali*.|Artinya, dia mengendalikan posisi|senilai {US$10.000=sepuluh ribu dolar}.
+Dia yakin {Bitcoin=Bitkoin} bakal naik.|Tapi pasar bergerak *berlawanan*.
+Harga turun sekitar *sepuluh persen* saja,|modalnya habis,|dan posisinya *dilikuidasi*.
+# POV 2: pasar
+Sekarang lihat pasarnya.|Begitu harga jatuh,|{trader=treder} dengan {leverage=leverej} tinggi|mulai kena likuidasi.
+Posisi mereka *ditutup paksa*.|Tekanan jual bertambah,|dan efek *domino*|bikin harga makin tertekan.
+Tanggal {4 Desember 2026=empat Desember dua ribu dua puluh enam},|dalam {24 jam=dua puluh empat jam},|lebih dari *{US$2,8 miliar=dua koma delapan miliar dolar}*|posisi terlikuidasi,|kebanyakan posisi {long=long}. [jeda=0.3]
+# POV 3: investor spot
+Sementara itu,|orang yang beli {Bitcoin=Bitkoin} *tanpa* {leverage=leverej}|menghadapi situasi berbeda.
+Portofolionya mungkin turun *drastis*.|Tapi dia nggak otomatis dipaksa menjual|cuma karena harga melawan prediksinya.
+Dia masih punya *pilihan*:|bertahan, atau menjual.
+# Kebenaran yang nggak enak
+Di pasar kripto,|punya prediksi yang benar|saja *nggak cukup*.
+Lo juga butuh *manajemen risiko*.|Karena pasar nggak peduli|seberapa yakin lo sama analisis sendiri. [jeda=0.3]
+# Penutup
+Pertanyaannya bukan cuma,|"{Bitcoin=Bitkoin} bakal naik atau turun?"
+Tapi,|"Kalau prediksi lo *salah*,|kondisi keuangan lo masih bisa *bertahan*?"
