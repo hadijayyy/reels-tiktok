@@ -21,6 +21,8 @@ import {ROKET_FRAMES, RoketGagal} from "./scenes/RoketGagal";
 import {BITCOIN_FRAMES, BitcoinNol} from "./scenes/BitcoinNol";
 import {DEMO_FRAMES, KartunDemo} from "./scenes/KartunDemo";
 import {TigaPilotDurian} from "./scenes/Durian";
+import {LeverageBitcoin} from "./scenes/Leverage";
+import {FRAMES as LEVERAGE_FRAMES} from "./scenes/leverageTiming";
 import {PancakePertama} from "./scenes/Pancake";
 import {FRAMES as PANCAKE_FRAMES} from "./scenes/pancakeTiming";
 import {PenumpangTerakhir} from "./scenes/Penumpang";
@@ -211,6 +213,15 @@ export const Root: React.FC = () => (
       width={W}
       height={H}
       defaultProps={{narration: "audio/jakarta.mp3"}}
+    />
+    <Composition
+      id="LeverageBitcoin"
+      component={LeverageBitcoin}
+      durationInFrames={LEVERAGE_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{narration: "audio/leverage.mp3"}}
     />
     <Composition
       id="PancakePertama"
