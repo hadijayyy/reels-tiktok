@@ -23,6 +23,7 @@ import {DEMO_FRAMES, KartunDemo} from "./scenes/KartunDemo";
 import {JAKARTA_FRAMES, JakartaTenggelam} from "./scenes/JakartaTenggelam";
 import {LemakVisceral, VISCERAL_FRAMES} from "./scenes/LemakVisceral";
 import {RETA_FRAMES, SuntikReta} from "./scenes/SuntikReta";
+import {BitcoinTigaPov, BTCPOV_FRAMES} from "./scenes/BitcoinTigaPov";
 import {FPS, H, W} from "./styles/palette";
 
 // Render with: npx remotion render src/index.ts <Id> out/<name>.mp4
@@ -225,6 +226,15 @@ export const Root: React.FC = () => (
       width={W}
       height={H}
       defaultProps={{narration: "audio/reta.mp3"}}
+    />
+    <Composition
+      id="BitcoinTigaPov"
+      component={BitcoinTigaPov}
+      durationInFrames={BTCPOV_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{narration: "audio/btcpov.mp3"}}
     />
     <Composition id="KartunDemo" component={KartunDemo} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
   </>
