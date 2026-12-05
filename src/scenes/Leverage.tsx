@@ -37,8 +37,8 @@ const easeOut = (k: number) => 1 - Math.pow(1 - k, 3);
 const easeIn = (k: number) => k * k * k;
 
 const GOLD: Surf = {c: "#f2b632"};
-const GREEN = "#2ecc71";
-const RED = "#e74c3c";
+const GREEN = "#22c55e";
+const RED = "#ef3b2d";
 
 /* ---------- props ---------- */
 
@@ -57,7 +57,7 @@ const Stack: React.FC<{at: V3; n: number; k?: number; c?: string}> = ({at, n, k 
 };
 
 /** A candle chart drawn on a screen plane: prices[0..shown] as rising/falling bars. */
-const Chart: React.FC<{at: V3; w: number; h: number; prices: number[]; shown: number; yaw?: number; line?: boolean}> = ({at, w, h, prices, shown, yaw = 0, line = false}) => {
+const Chart: React.FC<{at: V3; w: number; h: number; prices: number[]; shown: number; yaw?: number; line?: boolean; thick?: number}> = ({at, w, h, prices, shown, yaw = 0, line = false, thick = 0.012}) => {
   const n = prices.length;
   const lo = Math.min(...prices);
   const hi = Math.max(...prices);
@@ -71,11 +71,11 @@ const Chart: React.FC<{at: V3; w: number; h: number; prices: number[]; shown: nu
     const b = prices[i];
     const up = b >= a;
     if (line) {
-      items.push(<Pole key={i} from={[X(i - 1), Y(a), 0.03]} to={[X(i), Y(b), 0.03]} r={0.012 * (w / 1)} surf={{c: up ? GREEN : RED, glow: 0.9}} ink={false} />);
+      items.push(<Pole key={i} from={[X(i - 1), Y(a), 0.03]} to={[X(i), Y(b), 0.03]} r={thick * w} surf={{c: up ? GREEN : RED, glow: 0.3}} ink={false} />);
     } else {
       const y0 = Math.min(Y(a), Y(b));
       const bh = Math.max(0.012, Math.abs(Y(b) - Y(a)));
-      items.push(<Box key={i} at={[X(i), y0, 0.03]} size={[step * 0.62, bh, 0.012]} surf={{c: up ? GREEN : RED, glow: 0.9}} ink={false} />);
+      items.push(<Box key={i} at={[X(i), y0, 0.03]} size={[step * 0.62, bh, 0.012]} surf={{c: up ? GREEN : RED, glow: 0.3}} ink={false} />);
     }
   }
   return (
@@ -171,15 +171,15 @@ const DeskSet: React.FC<DeskProps> = ({prices = RISE, shown = RISE.length, stack
       <Box at={MON} size={[0.22, 0.03, 0.16]} surf={{c: "#22242c"}} />
       <Box at={[MON[0], MON[1] + 0.03, MON[2] - 0.02]} size={[0.05, 0.22, 0.04]} surf={{c: "#22242c"}} />
       <Box at={[MON[0], SCREEN.y - SCREEN.h / 2 - 0.03, MON[2]]} size={[SCREEN.w + 0.06, SCREEN.h + 0.06, 0.04]} rot={MON_YAW} surf={{c: "#16171d"}} />
-      <Box at={[MON[0] + Math.sin((MON_YAW * Math.PI) / 180) * 0.022, SCREEN.y - SCREEN.h / 2, MON[2] + Math.cos((MON_YAW * Math.PI) / 180) * 0.022]} size={[SCREEN.w, SCREEN.h, 0.005]} rot={MON_YAW} surf={{c: "#0d1726", glow: 0.25}} ink={false} />
+      <Box at={[MON[0] + Math.sin((MON_YAW * Math.PI) / 180) * 0.022, SCREEN.y - SCREEN.h / 2, MON[2] + Math.cos((MON_YAW * Math.PI) / 180) * 0.022]} size={[SCREEN.w, SCREEN.h, 0.005]} rot={MON_YAW} surf={{c: "#0b1220", glow: 0.1}} ink={false} />
       <Chart at={[MON[0] + Math.sin((MON_YAW * Math.PI) / 180) * 0.03, SCREEN.y, MON[2] + Math.cos((MON_YAW * Math.PI) / 180) * 0.03]} w={SCREEN.w} h={SCREEN.h} prices={prices} shown={shown} yaw={MON_YAW} />
     </group>
     {/* desk lamp and monitor glow */}
     <Pole from={[-0.75, DESK_Y, -0.75]} to={[-0.7, DESK_Y + 0.45, -0.68]} r={0.015} surf={{c: "#2a2a30"}} />
     <Cyl at={[-0.69, DESK_Y + 0.38, -0.66]} r={0.1} r2={0.04} h={0.1} surf={{c: "#c0392b"}} />
     <Lamp at={[-0.69, DESK_Y + 0.37, -0.64]} power={1.6} glow={0.4} />
-    <Lamp at={[MON[0] - 0.1, SCREEN.y, MON[2] + 0.4]} kind="none" color="#7fb3ff" power={1.1} />
-    <Cyl at={[-0.62, DESK_Y, -0.32]} r={0.05} h={0.1} surf={{c: "#e8e2d2"}} />
+    <Lamp at={[MON[0] - 0.1, SCREEN.y, MON[2] + 0.4]} kind="none" color="#7fb3ff" power={0.8} glow={0} />
+    <Cyl at={[-0.55, DESK_Y, -0.32]} r={0.05} h={0.1} surf={{c: "#e8e2d2"}} />
     {stacks.map((s, i) => (
       <Stack key={i} at={s.at} n={s.n} k={s.k} c={s.c} />
     ))}
@@ -190,8 +190,8 @@ const DeskSet: React.FC<DeskProps> = ({prices = RISE, shown = RISE.length, stack
 
 /** Camera on the desk: medium two-shot of the trader and his monitor. */
 const deskCam = (len: number, push = 0.35, x = 0.05): CamKey[] => [
-  {f: 0, pos: [x, 1.55, 2.45], at: [x, 1.15, -0.7]},
-  {f: len, pos: [x - 0.03, 1.5, 2.45 - push], at: [x, 1.15, -0.7], ease: "io"},
+  {f: 0, pos: [x, 1.6, 2.9], at: [x, 1.2, -0.7]},
+  {f: len, pos: [x - 0.03, 1.55, 2.9 - push], at: [x, 1.2, -0.7], ease: "io"},
 ];
 
 /** Ten coin stacks in two rows on the desk: index 0 is the trader's own money. */
@@ -223,10 +223,10 @@ const S2: React.FC = () => {
       light="malam"
       exposure={1.05}
       cam={[
-        {f: 0, pos: [0.15, 1.75, 2.9], at: [0.25, 1.35, -0.7]},
-        {f: cueAt(2), pos: [0.15, 1.7, 2.7], at: [0.25, 1.35, -0.7], ease: "io"},
-        {f: cueAt(2) + 1, pos: [-0.1, 1.45, 1.6], at: [-0.1, 1.02, -0.5], ease: "cut"},
-        {f: len, pos: [-0.1, 1.42, 1.4], at: [-0.1, 1.0, -0.5], ease: "io"},
+        {f: 0, pos: [0.08, 1.8, 3.4], at: [0.08, 1.45, -0.7]},
+        {f: cueAt(2), pos: [0.08, 1.75, 3.15], at: [0.08, 1.45, -0.7], ease: "io"},
+        {f: cueAt(2) + 1, pos: [-0.12, 1.6, 2.35], at: [-0.12, 1.15, -0.6], ease: "cut"},
+        {f: len, pos: [-0.12, 1.58, 2.15], at: [-0.12, 1.12, -0.6], ease: "io"},
       ]}
       shake={[[lose, 0.35]]}
     >
@@ -265,7 +265,7 @@ const S4: React.FC = () => {
   const grow = (i: number) => (i === 0 ? 1 : pop(f, 6 + i * 3));
   const total = f >= cueAt(2);
   return (
-    <Stage look="kartun" light="malam" exposure={1.05} cam={[{f: 0, pos: [0.15, 1.85, 2.4], at: [0.15, 1.0, -0.4]}, {f: len, pos: [0.15, 1.8, 2.1], at: [0.15, 1.0, -0.4], ease: "io"}]}>
+    <Stage look="kartun" light="malam" exposure={1.05} cam={[{f: 0, pos: [0.02, 1.95, 3.0], at: [0.02, 1.1, -0.5]}, {f: len, pos: [0.02, 1.9, 2.7], at: [0.02, 1.1, -0.5], ease: "io"}]}>
       <DeskSet pose={P.cheer(t, 1)} expr="joy" stacks={[...Array(10)].map((_, i) => ({at: stackAt(i), n: 10, k: grow(i), c: i === 0 ? GOLD.c : "#e8c56a"}))}>
         <Label3D text={total ? "US$10.000" : "10x"} at={[0.12, DESK_Y + 0.55, COINS_Z]} size={total ? 0.13 : 0.15} bg={total ? "#1f7a48" : "#b9770e"} k={total ? pop(f, cueAt(2)) : pop(f, 4)} />
       </DeskSet>
@@ -288,8 +288,8 @@ const S5: React.FC = () => {
       cam={[
         {f: 0, pos: [-0.2, 1.5, 1.7], at: [-0.25, 1.3, -0.9], fov: 40},
         {f: turn, pos: [-0.2, 1.48, 1.55], at: [-0.25, 1.3, -0.9], fov: 40, ease: "io"},
-        {f: turn + 1, pos: [0.62, 1.42, 0.35], at: [0.42, 1.28, -0.75], fov: 42, ease: "cut"},
-        {f: len, pos: [0.6, 1.42, 0.25], at: [0.42, 1.28, -0.75], fov: 42, ease: "io"},
+        {f: turn + 1, pos: [0.6, 1.55, 0.85], at: [0.42, 1.3, -0.75], fov: 42, ease: "cut"},
+        {f: len, pos: [0.58, 1.52, 0.6], at: [0.42, 1.3, -0.75], fov: 42, ease: "io"},
       ]}
     >
       <DeskSet prices={TURN} shown={shown} pose={f < turn ? P.point(t, 1) : P.scared(t, 1)} expr={f < turn ? "determined" : "shock"} stacks={[...Array(10)].map((_, i) => ({at: stackAt(i), n: 10, k: 1, c: i === 0 ? GOLD.c : "#e8c56a"}))} />
@@ -311,10 +311,10 @@ const S6: React.FC = () => {
       light="malam"
       exposure={1.05}
       cam={[
-        {f: 0, pos: [0.15, 1.85, 2.4], at: [0.15, 1.0, -0.4]},
-        {f: liq - 2, pos: [0.15, 1.8, 2.15], at: [0.15, 1.0, -0.4], ease: "io"},
-        {f: liq + 4, pos: [0.12, 1.7, 1.75], at: [0.12, 1.02, -0.4], fov: 36, ease: "out"},
-        {f: len, pos: [0.12, 1.7, 1.7], at: [0.12, 1.02, -0.4], fov: 36},
+        {f: 0, pos: [0.02, 1.95, 3.0], at: [0.02, 1.1, -0.5]},
+        {f: liq - 2, pos: [0.02, 1.9, 2.75], at: [0.02, 1.1, -0.5], ease: "io"},
+        {f: liq + 4, pos: [-0.08, 1.75, 2.55], at: [-0.08, 1.12, -0.5], fov: 36, ease: "out"},
+        {f: len, pos: [-0.08, 1.75, 2.5], at: [-0.08, 1.12, -0.5], fov: 36},
       ]}
       shake={[[liq, 0.6]]}
       overlay={<><Flash f={f} at={liq} c="#ff5a4a" /><Stamp f={f} at={liq + 2} text="LIKUIDASI" /></>}
@@ -326,7 +326,7 @@ const S6: React.FC = () => {
         expr={f < liq ? "nervous" : "sad"}
         stacks={[...Array(10)].map((_, i) => ({at: stackAt(i), n: 10, k: i === 0 ? own : rest, c: i === 0 ? GOLD.c : "#e8c56a"}))}
       >
-        <Label3D text="-10%" at={[0.5, DESK_Y + 0.62, -0.45]} size={0.14} bg="#b03a2e" k={f < liq ? pop(f, 4) : 0} />
+        <Label3D text="-10%" at={[0.3, DESK_Y + 0.62, -0.45]} size={0.14} bg="#b03a2e" k={f < liq ? pop(f, 4) : 0} />
         {f >= liq && f < liq + 20 ? <Fx kind="burst" at={[0.1, DESK_Y + 0.15, COINS_Z + 0.08]} size={0.8} k={ramp(f, liq, 14)} color="#e74c3c" /> : null}
       </DeskSet>
     </Stage>
@@ -338,7 +338,7 @@ const S6: React.FC = () => {
 /** The market wall: a huge falling price line behind a row of traders on pedestals. */
 const FALL = [20, 19.4, 19.7, 18.6, 18.9, 17.5, 16.2, 16.6, 14.8, 13.1, 13.5, 11.2, 9.6];
 
-const MarketSet: React.FC<{shown: number; fallen: (i: number) => number; children?: React.ReactNode}> = ({shown, fallen, children}) => {
+const MarketSet: React.FC<{shown: number; fallen: (i: number) => number; crowd?: boolean; children?: React.ReactNode}> = ({shown, fallen, crowd = true, children}) => {
   const st = useSceneFrame() / 30;
   return (
     <>
@@ -348,18 +348,15 @@ const MarketSet: React.FC<{shown: number; fallen: (i: number) => number; childre
       {[...Array(6)].map((_, i) => (
         <Box key={i} at={[0, 0.8 + i * 0.9, -2.88]} size={[13, 0.012, 0.01]} surf={{c: "#2a3350", glow: 0.4}} ink={false} />
       ))}
-      <Chart at={[0, 3.0, -2.86]} w={9} h={4.6} prices={FALL} shown={shown} line />
-      {CROWD.map((who, i) => {
-        const x = -2.5 + i * 1.0;
-        const k = fallen(i);
-        return (
-          <group key={i}>
-            <Box at={[x, 0, 0]} size={[0.6, 0.35, 0.6]} surf={{c: "#3a4256"}} />
-            <Toon who={who} x={x + k * 0.55} z={0} y={0.35 - k * 0.32} h={1.9} roll={k * 90} pose={k > 0.05 ? P.scared(st, i) : P.idle(st, i)} expr={k > 0.05 ? "shock" : "nervous"} />
-          </group>
-        );
-      })}
-      <Lamp at={[-2, 4.5, 1]} kind="none" color="#ff8a7a" power={4} />
+      <Chart at={[0, 2.7, -2.86]} w={8} h={3.6} prices={FALL} shown={shown} line />
+      {crowd
+        ? CROWD.map((who, i) => {
+            const x = -1.0 + i * 0.42;
+            const k = fallen(i);
+            return <Toon key={i} who={who} x={x + k * 0.1} z={i % 2 ? -0.35 : 0.35} h={2.0} roll={k * 80} pose={k > 0.05 ? P.scared(st, i) : P.idle(st, i)} expr={k > 0.05 ? "shock" : "nervous"} />;
+          })
+        : null}
+      <Lamp at={[-2, 6, 2]} kind="none" color="#ff8a7a" power={4} glow={0} />
       {children}
     </>
   );
@@ -372,7 +369,7 @@ const S7: React.FC = () => {
   const shown = 2 + (FALL.length - 3) * ramp(f, cueAt(1), len - cueAt(1));
   const first = cueAt(3);
   return (
-    <Stage look="kartun" light="malam" exposure={1.1} sky={["#0d1020", "#1a1f33"]} cam={[{f: 0, pos: [0, 3.2, 9.5], at: [0, 2.0, -1]}, {f: len, pos: [0.3, 2.6, 7.8], at: [0.2, 1.7, -1], ease: "io"}]} shadowSize={8}>
+    <Stage look="kartun" light="malam" exposure={1.1} sky={["#0d1020", "#1a1f33"]} cam={[{f: 0, pos: [0.25, 2.0, 10.6], at: [0.25, 1.2, -0.5]}, {f: len, pos: [0.25, 1.85, 9.8], at: [0.25, 1.05, -0.5], ease: "io"}]} shadowSize={8}>
       <MarketSet shown={shown} fallen={(i) => (i === 0 ? easeIn(ramp(f, first, 10)) : i === 1 ? easeIn(ramp(f, first + 8, 10)) : 0)} />
     </Stage>
   );
@@ -391,14 +388,14 @@ const S8: React.FC = () => {
       exposure={1.1}
       sky={["#0d1020", "#1a1f33"]}
       cam={[
-        {f: 0, pos: [-2.6, 1.6, 3.4], at: [-1.6, 1.1, 0]},
-        {f: dom, pos: [-1.5, 1.6, 3.6], at: [-0.8, 1.1, 0], ease: "io"},
-        {f: len, pos: [1.0, 1.9, 4.6], at: [0.6, 1.2, 0], ease: "io"},
+        {f: 0, pos: [0.25, 2.3, 10.3], at: [0.25, 1.25, 0]},
+        {f: dom, pos: [0.25, 2.2, 10.0], at: [0.25, 1.15, 0], ease: "io"},
+        {f: len, pos: [0.25, 2.0, 9.8], at: [0.25, 1.0, 0], ease: "io"},
       ]}
       shake={[[dom + 18, 0.25]]}
     >
       <MarketSet shown={FALL.length - 1 + ramp(f, cueAt(3), 10)} fallen={fallen}>
-        <Arrow at={[2.9, 1.2, -1.2]} len={1.4} dir={-1} c={RED} k={pop(f, cueAt(1))} />
+        <Arrow at={[1.9, 2.2, -1.6]} len={1.4} dir={-1} c={RED} k={pop(f, cueAt(1))} />
       </MarketSet>
     </Stage>
   );
@@ -412,9 +409,9 @@ const S9: React.FC = () => {
   const shown = count < 2.79 ? `US$${count.toFixed(1).replace(".", ",")} MILIAR` : "US$2,8 MILIAR";
   return (
     <Stage look="kartun" light="malam" exposure={1.1} sky={["#0d1020", "#1a1f33"]} cam={[{f: 0, pos: [0, 2.4, 6.6], at: [0, 2.2, -1.5]}, {f: len, pos: [0, 2.35, 5.8], at: [0, 2.2, -1.5], ease: "io"}]}>
-      <MarketSet shown={FALL.length} fallen={() => 1}>
-        <Sign at={[0, 3.25, -2.7]} text="4 DES 2026 · 24 JAM" w={2.4} h={0.42} bg="#f2e2b8" />
-        <Label3D text={shown} at={[0, 2.5, -1.5]} size={0.34} bg="#b03a2e" k={pop(f, cueAt(2))} />
+      <MarketSet shown={FALL.length} fallen={() => 1} crowd={false}>
+        <Sign at={[0, 3.05, -2.7]} text="4 DES 2026 · 24 JAM" w={2.6} h={0.46} bg="#f2e2b8" />
+        <Label3D text={shown} at={[-0.25, 2.05, -1.5]} size={0.55} bg="#b03a2e" k={pop(f, cueAt(2))} />
       </MarketSet>
     </Stage>
   );
@@ -437,17 +434,19 @@ const ParkSet: React.FC<{children?: React.ReactNode; pose: Pose; expr: Parameter
       <Box at={[0.6, 0, -0.9]} size={[0.06, 0.42, 0.36]} surf={{c: "#2a2a30"}} />
       <Box at={[1.6, 0, -0.9]} size={[0.06, 0.42, 0.36]} surf={{c: "#2a2a30"}} />
       {/* her portfolio, falling, on a floating panel */}
-      <Box at={[0.95, 1.35, -1.3]} size={[1.0, 0.62, 0.03]} surf={{c: "#141824", glow: 0.15}} ink={false} />
-      <Chart at={[0.95, 1.66, -1.27]} w={0.96} h={0.58} prices={FALL} shown={chart} line />
+      <Box at={[0.95, 1.25, -1.3]} size={[1.1, 0.72, 0.04]} surf={{c: "#2a2d38"}} />
+      <Box at={[0.95, 1.29, -1.275]} size={[1.0, 0.64, 0.01]} surf={{c: "#f4f1ea", glow: 0.2}} ink={false} />
+      <Chart at={[0.95, 1.61, -1.26]} w={0.96} h={0.6} prices={FALL} shown={chart} line thick={0.028} />
       {/* umbrella */}
-      <Pole from={[-0.42, 1.0, 0.05]} to={[-0.42, 2.1, 0.05]} r={0.015} surf={{c: "#2a2a30"}} />
-      <Cyl at={[-0.42, 1.88, 0.05]} r={0.75} r2={0.02} h={0.3} surf={{c: "#c0392b"}} seg={8} />
+      <Pole from={[0.1, 1.0, 0.14]} to={[0.04, 2.1, 0.1]} r={0.015} surf={{c: "#2a2a30"}} />
+      <Cyl at={[-0.22, 1.9, 0.1]} r={0.8} r2={0.02} h={0.3} surf={{c: "#c0392b"}} seg={8} />
       <Toon who={SPOT} x={-0.42} z={0} pose={pose} expr={expr} item="coin" />
       {RAIN.map((d, i) => {
         const y = 3.2 - (((st * d.s + d.o) % 1) * 3.2);
-        const under = Math.abs(d.x + 0.42) < 0.75 && Math.abs(d.z - 0.05) < 0.75 && y < 2.05;
+        const under = Math.abs(d.x + 0.22) < 0.8 && Math.abs(d.z - 0.1) < 0.8 && y < 2.05;
         return under ? null : <Box key={i} at={[d.x, y, d.z]} size={[0.012, 0.16, 0.012]} surf={{c: "#b8c8e0", glow: 0.3}} ink={false} cast={false} />;
       })}
+      {children}
     </>
   );
 };
@@ -478,10 +477,10 @@ const S11: React.FC = () => {
       sky={PARK_SKY}
       exposure={0.92}
       cam={[
-        {f: 0, pos: [0.5, 1.6, 2.6], at: [0.6, 1.4, -1.2]},
-        {f: cueAt(1), pos: [0.5, 1.6, 2.4], at: [0.6, 1.4, -1.2], ease: "io"},
-        {f: cueAt(1) + 1, pos: [-0.3, 1.5, 2.2], at: [-0.3, 1.3, 0], ease: "cut"},
-        {f: len, pos: [-0.3, 1.48, 1.95], at: [-0.3, 1.3, 0], ease: "io"},
+        {f: 0, pos: [0.7, 1.5, 1.8], at: [0.9, 1.4, -1.3]},
+        {f: cueAt(1), pos: [0.7, 1.5, 1.6], at: [0.9, 1.4, -1.3], ease: "io"},
+        {f: cueAt(1) + 1, pos: [-0.2, 1.65, 3.3], at: [-0.2, 1.3, 0], ease: "cut"},
+        {f: len, pos: [-0.2, 1.62, 3.0], at: [-0.2, 1.3, 0], ease: "io"},
       ]}
     >
       <ParkSet pose={f < cueAt(1) ? {...P.idle(t, 2), lookX: 0.8} : P.crossed(t, 2)} expr={f < cueAt(1) ? "nervous" : "determined"} chart={3 + ramp(f, 0, cueAt(1)) * (FALL.length - 3)} />
@@ -495,10 +494,10 @@ const S12: React.FC = () => {
   const {len, cueAt} = useScene();
   const t = f / 30;
   return (
-    <Stage look="kartun" light="siang" sky={PARK_SKY} exposure={0.92} cam={[{f: 0, pos: [-0.3, 1.9, 3.6], at: [-0.3, 1.45, 0]}, {f: len, pos: [-0.3, 1.85, 3.2], at: [-0.3, 1.45, 0], ease: "io"}]}>
+    <Stage look="kartun" light="siang" sky={PARK_SKY} exposure={0.92} cam={[{f: 0, pos: [-0.22, 1.95, 5.6], at: [-0.22, 1.45, 0]}, {f: len, pos: [-0.22, 1.9, 5.3], at: [-0.22, 1.45, 0], ease: "io"}]}>
       <ParkSet pose={P.think(t, 2)} expr="think" chart={FALL.length}>
-        <Sign at={[-1.15, 0, 0.3]} text="TAHAN" w={0.7} h={0.3} post={1.55} bg="#cfe9d8" />
-        <Sign at={[0.35, 0, 0.3]} text="JUAL" w={0.7} h={0.3} post={1.55} bg="#f5d0c8" />
+        <Sign at={[-0.88, 0, 0.35]} text="TAHAN" w={0.62} h={0.3} post={1.55} bg="#cfe9d8" />
+        <Sign at={[0.3, 0, 0.35]} text="JUAL" w={0.62} h={0.3} post={1.55} bg="#f5d0c8" />
         <Fx kind="question" at={[-0.1, 2.05, 0]} size={0.32} k={pop(f, cueAt(1))} />
       </ParkSet>
     </Stage>
@@ -511,23 +510,23 @@ const CliffSet: React.FC<{slip: number; f: number}> = ({slip, f}) => {
   const t = f / 30;
   const aDrop = easeOut(clamp01(slip * 2)) * 0.45; // roped climber drops a little and hangs
   const bDrop = easeIn(slip) * 6; // the other one falls out of the picture
-  const rope: V3 = [-0.62, 1.42 - aDrop, 0.05];
+  const rope: V3 = [-0.55, 1.42 - aDrop, 0.05];
   return (
     <>
       <Ground surf={{c: "#7a9a5a", tex: "grass", tile: 2}} y={-4} />
-      <Box at={[0, -4, -0.55]} size={[7, 12, 1]} surf={{c: "#8d7f6e", tex: "stone", tile: 1.2}} />
+      <Box at={[0, -4, -0.55]} size={[7, 8.4, 1]} surf={{c: "#8d7f6e", tex: "stone", tile: 1.2}} />
       {[...Array(7)].map((_, i) => (
         <Box key={i} at={[-1.8 + i * 0.62, -1 + ((i * 1.7) % 4), -0.06]} size={[0.24, 0.07, 0.12]} surf={{c: "#a8988a"}} />
       ))}
       {/* anchor and rope */}
-      <Box at={[-0.62, 3.2, -0.08]} size={[0.12, 0.12, 0.1]} surf={{c: "#9aa0a8"}} />
-      <Pole from={[-0.62, 3.26, -0.03]} to={rope} r={0.012} surf={{c: "#e0703a"}} ink={false} />
+      <Box at={[-0.55, 3.2, -0.08]} size={[0.12, 0.12, 0.1]} surf={{c: "#9aa0a8"}} />
+      <Pole from={[-0.55, 3.26, -0.03]} to={rope} r={0.012} surf={{c: "#e0703a"}} ink={false} />
       <Pole from={rope} to={[-0.55, -2, 0.02]} r={0.012} surf={{c: "#e0703a"}} ink={false} />
-      <Toon who={CLIMB_A} x={-0.62} z={0.08} y={0.3 - aDrop} h={1.8} pose={slip > 0 ? P.scared(t, 3) : P.pull(t, 3)} expr={slip > 0 ? "scared" : "determined"} />
-      <Toon who={CLIMB_B} x={0.55} z={0.08} y={0.35 - bDrop} h={1.8} roll={slip * 40} pose={slip > 0 ? P.scared(t, 4) : P.pull(t, 4)} expr={slip > 0 ? "shock" : "smug"} />
+      <Toon who={CLIMB_A} x={-0.55} z={0.08} y={0.3 - aDrop} h={1.8} pose={slip > 0 ? P.scared(t, 3) : P.pull(t, 3)} expr={slip > 0 ? "scared" : "determined"} />
+      <Toon who={CLIMB_B} x={0.3} z={0.08} y={0.35 - bDrop} h={1.8} roll={slip * 40} pose={slip > 0 ? P.scared(t, 4) : P.pull(t, 4)} expr={slip > 0 ? "shock" : "smug"} />
       {/* the summit and its flag */}
-      <Pole from={[0.0, 4.4, -0.3]} to={[0.0, 5.0, -0.3]} r={0.02} surf={{c: "#2a2a30"}} />
-      <Box at={[0.18, 4.78, -0.3]} size={[0.34, 0.22, 0.02]} surf={{c: GREEN}} />
+      <Pole from={[0.0, 4.4, -0.3]} to={[0.0, 5.1, -0.3]} r={0.02} surf={{c: "#2a2a30"}} />
+      <Box at={[0.18, 4.86, -0.3]} size={[0.34, 0.22, 0.02]} surf={{c: GREEN}} />
     </>
   );
 };
@@ -544,9 +543,9 @@ const S13: React.FC = () => {
       light="siang"
       sky={CLIFF_SKY}
       cam={[
-        {f: 0, pos: [0.0, 3.2, 5.2], at: [0.0, 3.6, -0.4]},
-        {f: cueAt(1), pos: [0.0, 3.0, 5.0], at: [0.0, 3.4, -0.4], ease: "io"},
-        {f: len, pos: [0.0, 1.6, 4.6], at: [0.0, 1.35, -0.2], ease: "io"},
+        {f: 0, pos: [0.0, 3.3, 8.2], at: [0.0, 2.95, -0.4]},
+        {f: cueAt(1), pos: [0.0, 3.0, 7.4], at: [0.0, 2.6, -0.4], ease: "io"},
+        {f: len, pos: [-0.05, 1.8, 5.4], at: [-0.05, 1.4, -0.2], ease: "io"},
       ]}
     >
       <CliffSet slip={0} f={f} />
@@ -566,15 +565,15 @@ const S14: React.FC = () => {
       light="siang"
       sky={CLIFF_SKY}
       cam={[
-        {f: 0, pos: [-0.5, 1.55, 3.2], at: [-0.5, 1.4, -0.2]},
-        {f: hit - 2, pos: [-0.45, 1.55, 3.0], at: [-0.45, 1.4, -0.2], ease: "io"},
-        {f: hit + 6, pos: [0.0, 1.5, 4.4], at: [0.0, 1.2, -0.2], ease: "out"},
-        {f: len, pos: [-0.2, 1.4, 3.6], at: [-0.3, 1.05, -0.2], ease: "io"},
+        {f: 0, pos: [-0.05, 1.8, 5.6], at: [-0.05, 1.4, -0.2]},
+        {f: hit - 2, pos: [-0.05, 1.75, 5.3], at: [-0.05, 1.4, -0.2], ease: "io"},
+        {f: hit + 6, pos: [-0.05, 1.6, 5.8], at: [-0.05, 1.2, -0.2], ease: "out"},
+        {f: len, pos: [-0.3, 1.45, 3.9], at: [-0.45, 1.05, -0.2], ease: "io"},
       ]}
       shake={[[hit, 0.5]]}
     >
       <CliffSet slip={slip} f={f} />
-      {f >= hit && f < hit + 16 ? <Fx kind="bang" at={[0.55, 1.9, 0.2]} size={0.6} k={ramp(f, hit, 12)} /> : null}
+      {f >= hit && f < hit + 16 ? <Fx kind="bang" at={[0.3, 1.9, 0.2]} size={0.6} k={ramp(f, hit, 12)} /> : null}
     </Stage>
   );
 };
@@ -591,8 +590,8 @@ const S15: React.FC = () => {
   return (
     <Stage look="kartun" light="malam" exposure={1.05} cam={deskCam(len, 0.35, 0.0)}>
       <DeskSet prices={TURN} shown={TURN.length} pose={P.think(t, 1)} expr="think" stacks={[{at: stackAt(0), n: 6, k: 1}]}>
-        <Arrow at={[-0.05, 1.95 + wob, -0.8]} len={0.5} dir={1} c={GREEN} k={pop(f, q)} />
-        <Arrow at={[0.35, 1.95 - wob, -0.8]} len={0.5} dir={-1} c={RED} k={pop(f, q + 6)} />
+        <Arrow at={[0.2, 1.62 + wob, -0.8]} len={0.42} dir={1} c={GREEN} k={pop(f, q)} />
+        <Arrow at={[0.62, 1.62 - wob, -0.8]} len={0.42} dir={-1} c={RED} k={pop(f, q + 6)} />
       </DeskSet>
     </Stage>
   );
@@ -610,8 +609,8 @@ const S16: React.FC = () => {
       light="malam"
       exposure={1.05}
       cam={[
-        {f: 0, pos: [-0.15, 1.6, 1.6], at: [-0.3, 1.32, -0.95], fov: 40},
-        {f: len, pos: [-0.25, 1.5, 0.75], at: [-0.32, 1.3, -0.95], fov: 40, ease: "io"},
+        {f: 0, pos: [-0.1, 1.62, 2.0], at: [-0.25, 1.3, -0.95], fov: 40},
+        {f: len, pos: [-0.2, 1.55, 1.35], at: [-0.28, 1.3, -0.95], fov: 40, ease: "io"},
       ]}
     >
       <DeskSet prices={TURN} shown={TURN.length} pose={f < wrong ? P.idle(t, 1) : {...P.think(t, 1), lookX: 0, lookY: 0}} expr={f < wrong ? "think" : "nervous"} stacks={[{at: stackAt(0), n: 6, k: 1}]}>

@@ -271,6 +271,21 @@ hukuman "telan bulat-bulat"; pemenggalan tidak diperlihatkan (layar langsung gel
 | 8-10. Surga | "Kok kamu mati?" Kilas balik: pilot ketiga datang membawa durian |
 | 11-12. Penutup | Pilot kedua paling sial dalam sejarah; pilot ketiga gemetar memeluk durian |
 
+## Video: "Lo Bisa Benar soal Bitcoin, tapi Tetap Bangkrut" (71 detik, kartun 3D, edukasi keuangan)
+
+Hasil jadi: [`out/leverage.mp4`](out/leverage.mp4). Naskah dari user (struktur POV), caption, hashtag, teks cover dan
+tabel sumber: [`scripts/narasi/leverage-copy.md`](scripts/narasi/leverage-copy.md). Suara buatan OmniVoice
+("male, young adult", `--speed 0.92`), musik `piano`, render `--hq`. Komposisi `LeverageBitcoin`.
+
+| Adegan | Isi |
+|---|---|
+| 1-2. Hook | Trader di meja malam, grafik naik, panah "5 TAHUN LAGI"; tumpukan koin lenyap di "seluruh modal" |
+| 3-6. POV 1: trader leverage | Satu tumpukan "US$1.000", jadi 10 tumpukan "10x" / "US$10.000"; grafik berbalik, "-10%", stempel LIKUIDASI |
+| 7-9. POV 2: pasar | Grafik harga raksasa jatuh, trader tumbang berantai seperti domino; "4 DES 2026 · 24 JAM", hitungan "US$2,8 MILIAR" |
+| 10-12. POV 3: investor spot | Wanita berpayung di taman saat hujan, memegang koin; portofolio turun tapi dia tenang; papan "TAHAN" / "JUAL" |
+| 13-14. Manajemen risiko | Dua pendaki tebing, satu bertali; keduanya tergelincir, yang bertali tergantung aman, yang lain jatuh |
+| 15-16. Penutup | Kembali ke meja: panah naik dan turun; "kalau prediksi lo salah?" dengan keringat dingin |
+
 ## Video: "Pancake Pertama" (14 detik, kartun 3D, pengembangan diri, tanpa narasi)
 
 Hasil jadi: [`out/pancake.mp4`](out/pancake.mp4). Teks layar, caption, hashtag dan teks cover:
