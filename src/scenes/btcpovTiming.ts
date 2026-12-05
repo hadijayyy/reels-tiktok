@@ -1,4 +1,1360 @@
-// STUB timing (replaced by make_narration.py)
-export const FRAMES = 2486;
-export const SCENES = [{"from": 0, "len": 70}, {"from": 70, "len": 226}, {"from": 296, "len": 142}, {"from": 438, "len": 118}, {"from": 556, "len": 154}, {"from": 710, "len": 130}, {"from": 840, "len": 166}, {"from": 1006, "len": 166}, {"from": 1172, "len": 94}, {"from": 1266, "len": 130}, {"from": 1396, "len": 94}, {"from": 1490, "len": 142}, {"from": 1632, "len": 238}, {"from": 1870, "len": 82}, {"from": 1952, "len": 214}, {"from": 2166, "len": 142}, {"from": 2308, "len": 178}];
-export const CUES = [{"from": 0, "to": 36, "text": "Bitcoin turun 16%", "words": [{"t": "Bitcoin", "f": 0, "e": 12}, {"t": "turun", "f": 12, "e": 24}, {"t": "16%", "f": 24, "e": 36}]}, {"from": 36, "to": 60, "text": "dalam sehari.", "words": [{"t": "dalam", "f": 36, "e": 48}, {"t": "sehari.", "f": 48, "e": 60}]}, {"from": 70, "to": 130, "text": "Tapi lucunya, ada tiga orang", "words": [{"t": "Tapi", "f": 70, "e": 82}, {"t": "lucunya,", "f": 82, "e": 94}, {"t": "ada", "f": 94, "e": 106}, {"t": "tiga", "f": 106, "e": 118}, {"t": "orang", "f": 118, "e": 130}]}, {"from": 130, "to": 202, "text": "yang melihat angka merah yang sama,", "words": [{"t": "yang", "f": 130, "e": 142}, {"t": "melihat", "f": 142, "e": 154}, {"t": "angka", "f": 154, "e": 166}, {"t": "merah", "f": 166, "e": 178}, {"t": "yang", "f": 178, "e": 190}, {"t": "sama,", "f": 190, "e": 202}]}, {"from": 202, "to": 250, "text": "dan punya tiga reaksi", "words": [{"t": "dan", "f": 202, "e": 214}, {"t": "punya", "f": 214, "e": 226}, {"t": "tiga", "f": 226, "e": 238}, {"t": "reaksi", "f": 238, "e": 250}]}, {"from": 250, "to": 286, "text": "yang sangat berbeda.", "words": [{"t": "yang", "f": 250, "e": 262}, {"t": "sangat", "f": 262, "e": 274}, {"t": "berbeda.", "f": 274, "e": 286}]}, {"from": 296, "to": 356, "text": "Orang pertama adalah seorang trader.", "words": [{"t": "Orang", "f": 296, "e": 308}, {"t": "pertama", "f": 308, "e": 320}, {"t": "adalah", "f": 320, "e": 332}, {"t": "seorang", "f": 332, "e": 344}, {"t": "trader.", "f": 344, "e": 356}]}, {"from": 356, "to": 392, "text": "Dia menggunakan leverage", "words": [{"t": "Dia", "f": 356, "e": 368}, {"t": "menggunakan", "f": 368, "e": 380}, {"t": "leverage", "f": 380, "e": 392}]}, {"from": 392, "to": 428, "text": "untuk memperbesar keuntungan.", "words": [{"t": "untuk", "f": 392, "e": 404}, {"t": "memperbesar", "f": 404, "e": 416}, {"t": "keuntungan.", "f": 416, "e": 428}]}, {"from": 438, "to": 474, "text": "Kemarin dia merasa", "words": [{"t": "Kemarin", "f": 438, "e": 450}, {"t": "dia", "f": 450, "e": 462}, {"t": "merasa", "f": 462, "e": 474}]}, {"from": 474, "to": 522, "text": "sudah membaca arah pasar", "words": [{"t": "sudah", "f": 474, "e": 486}, {"t": "membaca", "f": 486, "e": 498}, {"t": "arah", "f": 498, "e": 510}, {"t": "pasar", "f": 510, "e": 522}]}, {"from": 522, "to": 546, "text": "dengan benar.", "words": [{"t": "dengan", "f": 522, "e": 534}, {"t": "benar.", "f": 534, "e": 546}]}, {"from": 556, "to": 640, "text": "Hari ini, bukan cuma keuntungannya yang hilang.", "words": [{"t": "Hari", "f": 556, "e": 568}, {"t": "ini,", "f": 568, "e": 580}, {"t": "bukan", "f": 580, "e": 592}, {"t": "cuma", "f": 592, "e": 604}, {"t": "keuntungannya", "f": 604, "e": 616}, {"t": "yang", "f": 616, "e": 628}, {"t": "hilang.", "f": 628, "e": 640}]}, {"from": 640, "to": 664, "text": "Posisi trading-nya", "words": [{"t": "Posisi", "f": 640, "e": 652}, {"t": "trading-nya", "f": 652, "e": 664}]}, {"from": 664, "to": 700, "text": "bahkan ditutup paksa.", "words": [{"t": "bahkan", "f": 664, "e": 676}, {"t": "ditutup", "f": 676, "e": 688}, {"t": "paksa.", "f": 688, "e": 700}]}, {"from": 710, "to": 746, "text": "Dalam satu hari,", "words": [{"t": "Dalam", "f": 710, "e": 722}, {"t": "satu", "f": 722, "e": 734}, {"t": "hari,", "f": 734, "e": 746}]}, {"from": 746, "to": 782, "text": "sekitar US$1,8 miliar", "words": [{"t": "sekitar", "f": 746, "e": 758}, {"t": "US$1,8", "f": 758, "e": 770}, {"t": "miliar", "f": 770, "e": 782}]}, {"from": 782, "to": 830, "text": "posisi long Bitcoin dilikuidasi.", "words": [{"t": "posisi", "f": 782, "e": 794}, {"t": "long", "f": 794, "e": 806}, {"t": "Bitcoin", "f": 806, "e": 818}, {"t": "dilikuidasi.", "f": 818, "e": 830}]}, {"from": 840, "to": 912, "text": "Orang kedua adalah investor jangka panjang.", "words": [{"t": "Orang", "f": 840, "e": 852}, {"t": "kedua", "f": 852, "e": 864}, {"t": "adalah", "f": 864, "e": 876}, {"t": "investor", "f": 876, "e": 888}, {"t": "jangka", "f": 888, "e": 900}, {"t": "panjang.", "f": 900, "e": 912}]}, {"from": 912, "to": 960, "text": "Dia sudah memegang Bitcoin", "words": [{"t": "Dia", "f": 912, "e": 924}, {"t": "sudah", "f": 924, "e": 936}, {"t": "memegang", "f": 936, "e": 948}, {"t": "Bitcoin", "f": 948, "e": 960}]}, {"from": 960, "to": 996, "text": "selama beberapa tahun.", "words": [{"t": "selama", "f": 960, "e": 972}, {"t": "beberapa", "f": 972, "e": 984}, {"t": "tahun.", "f": 984, "e": 996}]}, {"from": 1006, "to": 1054, "text": "Ketika melihat harga jatuh,", "words": [{"t": "Ketika", "f": 1006, "e": 1018}, {"t": "melihat", "f": 1018, "e": 1030}, {"t": "harga", "f": 1030, "e": 1042}, {"t": "jatuh,", "f": 1042, "e": 1054}]}, {"from": 1054, "to": 1126, "text": "dia tidak langsung berpikir untuk menjual.", "words": [{"t": "dia", "f": 1054, "e": 1066}, {"t": "tidak", "f": 1066, "e": 1078}, {"t": "langsung", "f": 1078, "e": 1090}, {"t": "berpikir", "f": 1090, "e": 1102}, {"t": "untuk", "f": 1102, "e": 1114}, {"t": "menjual.", "f": 1114, "e": 1126}]}, {"from": 1126, "to": 1162, "text": "Justru dia bertanya:", "words": [{"t": "Justru", "f": 1126, "e": 1138}, {"t": "dia", "f": 1138, "e": 1150}, {"t": "bertanya:", "f": 1150, "e": 1162}]}, {"from": 1172, "to": 1232, "text": "\"Apakah alasan gue membeli Bitcoin", "words": [{"t": "\"Apakah", "f": 1172, "e": 1184}, {"t": "alasan", "f": 1184, "e": 1196}, {"t": "gue", "f": 1196, "e": 1208}, {"t": "membeli", "f": 1208, "e": 1220}, {"t": "Bitcoin", "f": 1220, "e": 1232}]}, {"from": 1232, "to": 1256, "text": "masih berlaku?\"", "words": [{"t": "masih", "f": 1232, "e": 1244}, {"t": "berlaku?\"", "f": 1244, "e": 1256}]}, {"from": 1266, "to": 1302, "text": "Karena buat dia,", "words": [{"t": "Karena", "f": 1266, "e": 1278}, {"t": "buat", "f": 1278, "e": 1290}, {"t": "dia,", "f": 1290, "e": 1302}]}, {"from": 1302, "to": 1362, "text": "harga turun bukan otomatis berarti", "words": [{"t": "harga", "f": 1302, "e": 1314}, {"t": "turun", "f": 1314, "e": 1326}, {"t": "bukan", "f": 1326, "e": 1338}, {"t": "otomatis", "f": 1338, "e": 1350}, {"t": "berarti", "f": 1350, "e": 1362}]}, {"from": 1362, "to": 1386, "text": "fundamentalnya berubah.", "words": [{"t": "fundamentalnya", "f": 1362, "e": 1374}, {"t": "berubah.", "f": 1374, "e": 1386}]}, {"from": 1396, "to": 1420, "text": "Orang ketiga", "words": [{"t": "Orang", "f": 1396, "e": 1408}, {"t": "ketiga", "f": 1408, "e": 1420}]}, {"from": 1420, "to": 1480, "text": "bahkan belum pernah membeli Bitcoin.", "words": [{"t": "bahkan", "f": 1420, "e": 1432}, {"t": "belum", "f": 1432, "e": 1444}, {"t": "pernah", "f": 1444, "e": 1456}, {"t": "membeli", "f": 1456, "e": 1468}, {"t": "Bitcoin.", "f": 1468, "e": 1480}]}, {"from": 1490, "to": 1538, "text": "Dia melihat harga sekitar", "words": [{"t": "Dia", "f": 1490, "e": 1502}, {"t": "melihat", "f": 1502, "e": 1514}, {"t": "harga", "f": 1514, "e": 1526}, {"t": "sekitar", "f": 1526, "e": 1538}]}, {"from": 1538, "to": 1550, "text": "US$44.700", "words": [{"t": "US$44.700", "f": 1538, "e": 1550}]}, {"from": 1550, "to": 1574, "text": "dan berpikir:", "words": [{"t": "dan", "f": 1550, "e": 1562}, {"t": "berpikir:", "f": 1562, "e": 1574}]}, {"from": 1574, "to": 1622, "text": "\"Wah, ini kesempatan masuk.\"", "words": [{"t": "\"Wah,", "f": 1574, "e": 1586}, {"t": "ini", "f": 1586, "e": 1598}, {"t": "kesempatan", "f": 1598, "e": 1610}, {"t": "masuk.\"", "f": 1610, "e": 1622}]}, {"from": 1632, "to": 1704, "text": "Tapi kemudian dia sadar satu hal.", "words": [{"t": "Tapi", "f": 1632, "e": 1644}, {"t": "kemudian", "f": 1644, "e": 1656}, {"t": "dia", "f": 1656, "e": 1668}, {"t": "sadar", "f": 1668, "e": 1680}, {"t": "satu", "f": 1680, "e": 1692}, {"t": "hal.", "f": 1692, "e": 1704}]}, {"from": 1704, "to": 1764, "text": "Kalau harga sudah turun 16%,", "words": [{"t": "Kalau", "f": 1704, "e": 1716}, {"t": "harga", "f": 1716, "e": 1728}, {"t": "sudah", "f": 1728, "e": 1740}, {"t": "turun", "f": 1740, "e": 1752}, {"t": "16%,", "f": 1752, "e": 1764}]}, {"from": 1764, "to": 1812, "text": "siapa yang menjamin besok", "words": [{"t": "siapa", "f": 1764, "e": 1776}, {"t": "yang", "f": 1776, "e": 1788}, {"t": "menjamin", "f": 1788, "e": 1800}, {"t": "besok", "f": 1800, "e": 1812}]}, {"from": 1812, "to": 1860, "text": "nggak turun 16% lagi?", "words": [{"t": "nggak", "f": 1812, "e": 1824}, {"t": "turun", "f": 1824, "e": 1836}, {"t": "16%", "f": 1836, "e": 1848}, {"t": "lagi?", "f": 1848, "e": 1860}]}, {"from": 1870, "to": 1894, "text": "Tiga orang.", "words": [{"t": "Tiga", "f": 1870, "e": 1882}, {"t": "orang.", "f": 1882, "e": 1894}]}, {"from": 1894, "to": 1918, "text": "Satu aset.", "words": [{"t": "Satu", "f": 1894, "e": 1906}, {"t": "aset.", "f": 1906, "e": 1918}]}, {"from": 1918, "to": 1942, "text": "Satu kejadian.", "words": [{"t": "Satu", "f": 1918, "e": 1930}, {"t": "kejadian.", "f": 1930, "e": 1942}]}, {"from": 1952, "to": 2000, "text": "Tapi yang membedakan mereka", "words": [{"t": "Tapi", "f": 1952, "e": 1964}, {"t": "yang", "f": 1964, "e": 1976}, {"t": "membedakan", "f": 1976, "e": 1988}, {"t": "mereka", "f": 1988, "e": 2000}]}, {"from": 2000, "to": 2060, "text": "bukan seberapa pintar membaca grafik,", "words": [{"t": "bukan", "f": 2000, "e": 2012}, {"t": "seberapa", "f": 2012, "e": 2024}, {"t": "pintar", "f": 2024, "e": 2036}, {"t": "membaca", "f": 2036, "e": 2048}, {"t": "grafik,", "f": 2048, "e": 2060}]}, {"from": 2060, "to": 2108, "text": "melainkan seberapa besar risiko", "words": [{"t": "melainkan", "f": 2060, "e": 2072}, {"t": "seberapa", "f": 2072, "e": 2084}, {"t": "besar", "f": 2084, "e": 2096}, {"t": "risiko", "f": 2096, "e": 2108}]}, {"from": 2108, "to": 2156, "text": "yang sanggup mereka tanggung.", "words": [{"t": "yang", "f": 2108, "e": 2120}, {"t": "sanggup", "f": 2120, "e": 2132}, {"t": "mereka", "f": 2132, "e": 2144}, {"t": "tanggung.", "f": 2144, "e": 2156}]}, {"from": 2166, "to": 2214, "text": "Jadi, saat Bitcoin jatuh,", "words": [{"t": "Jadi,", "f": 2166, "e": 2178}, {"t": "saat", "f": 2178, "e": 2190}, {"t": "Bitcoin", "f": 2190, "e": 2202}, {"t": "jatuh,", "f": 2202, "e": 2214}]}, {"from": 2214, "to": 2298, "text": "lo sebenarnya ada di posisi yang mana?", "words": [{"t": "lo", "f": 2214, "e": 2226}, {"t": "sebenarnya", "f": 2226, "e": 2238}, {"t": "ada", "f": 2238, "e": 2250}, {"t": "di", "f": 2250, "e": 2262}, {"t": "posisi", "f": 2262, "e": 2274}, {"t": "yang", "f": 2274, "e": 2286}, {"t": "mana?", "f": 2286, "e": 2298}]}, {"from": 2308, "to": 2356, "text": "Orang yang terpaksa menjual?", "words": [{"t": "Orang", "f": 2308, "e": 2320}, {"t": "yang", "f": 2320, "e": 2332}, {"t": "terpaksa", "f": 2332, "e": 2344}, {"t": "menjual?", "f": 2344, "e": 2356}]}, {"from": 2356, "to": 2404, "text": "Orang yang masih percaya?", "words": [{"t": "Orang", "f": 2356, "e": 2368}, {"t": "yang", "f": 2368, "e": 2380}, {"t": "masih", "f": 2380, "e": 2392}, {"t": "percaya?", "f": 2392, "e": 2404}]}, {"from": 2404, "to": 2452, "text": "Atau orang yang sedang", "words": [{"t": "Atau", "f": 2404, "e": 2416}, {"t": "orang", "f": 2416, "e": 2428}, {"t": "yang", "f": 2428, "e": 2440}, {"t": "sedang", "f": 2440, "e": 2452}]}, {"from": 2452, "to": 2476, "text": "menunggu kesempatan?", "words": [{"t": "menunggu", "f": 2452, "e": 2464}, {"t": "kesempatan?", "f": 2464, "e": 2476}]}];
+// Generated by scripts/make_narration.py from the narration audio. Do not edit by hand.
+export const FRAMES = 2402;
+export const SCENES = [{"from": 0, "len": 87}, {"from": 87, "len": 180}, {"from": 267, "len": 158}, {"from": 425, "len": 88}, {"from": 513, "len": 153}, {"from": 666, "len": 154}, {"from": 820, "len": 153}, {"from": 973, "len": 147}, {"from": 1120, "len": 84}, {"from": 1204, "len": 118}, {"from": 1322, "len": 76}, {"from": 1398, "len": 167}, {"from": 1565, "len": 229}, {"from": 1794, "len": 74}, {"from": 1868, "len": 215}, {"from": 2083, "len": 113}, {"from": 2196, "len": 206}];
+export const CUES = [
+  {
+    "from": 10,
+    "to": 54,
+    "text": "Bitcoin turun 16%",
+    "words": [
+      {
+        "t": "Bitcoin",
+        "f": 10,
+        "e": 19
+      },
+      {
+        "t": "turun",
+        "f": 19,
+        "e": 33
+      },
+      {
+        "t": "16%",
+        "f": 33,
+        "e": 56,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 54,
+    "to": 80,
+    "text": "dalam sehari.",
+    "words": [
+      {
+        "t": "dalam",
+        "f": 56,
+        "e": 64
+      },
+      {
+        "t": "sehari.",
+        "f": 64,
+        "e": 77
+      }
+    ]
+  },
+  {
+    "from": 94,
+    "to": 151,
+    "text": "Tapi lucunya, ada tiga orang",
+    "words": [
+      {
+        "t": "Tapi",
+        "f": 94,
+        "e": 100
+      },
+      {
+        "t": "lucunya,",
+        "f": 100,
+        "e": 113
+      },
+      {
+        "t": "ada",
+        "f": 113,
+        "e": 135
+      },
+      {
+        "t": "tiga",
+        "f": 135,
+        "e": 143
+      },
+      {
+        "t": "orang",
+        "f": 143,
+        "e": 153
+      }
+    ]
+  },
+  {
+    "from": 151,
+    "to": 193,
+    "text": "yang melihat angka merah yang sama,",
+    "words": [
+      {
+        "t": "yang",
+        "f": 153,
+        "e": 157
+      },
+      {
+        "t": "melihat",
+        "f": 157,
+        "e": 166
+      },
+      {
+        "t": "angka",
+        "f": 166,
+        "e": 174
+      },
+      {
+        "t": "merah",
+        "f": 174,
+        "e": 183
+      },
+      {
+        "t": "yang",
+        "f": 183,
+        "e": 186
+      },
+      {
+        "t": "sama,",
+        "f": 186,
+        "e": 195
+      }
+    ]
+  },
+  {
+    "from": 193,
+    "to": 229,
+    "text": "dan punya tiga reaksi",
+    "words": [
+      {
+        "t": "dan",
+        "f": 195,
+        "e": 202
+      },
+      {
+        "t": "punya",
+        "f": 202,
+        "e": 212
+      },
+      {
+        "t": "tiga",
+        "f": 212,
+        "e": 220
+      },
+      {
+        "t": "reaksi",
+        "f": 220,
+        "e": 231
+      }
+    ]
+  },
+  {
+    "from": 229,
+    "to": 261,
+    "text": "yang sangat berbeda.",
+    "words": [
+      {
+        "t": "yang",
+        "f": 231,
+        "e": 237
+      },
+      {
+        "t": "sangat",
+        "f": 237,
+        "e": 244,
+        "k": 1
+      },
+      {
+        "t": "berbeda.",
+        "f": 244,
+        "e": 260,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 274,
+    "to": 337,
+    "text": "Orang pertama adalah seorang trader.",
+    "words": [
+      {
+        "t": "Orang",
+        "f": 274,
+        "e": 279
+      },
+      {
+        "t": "pertama",
+        "f": 279,
+        "e": 293
+      },
+      {
+        "t": "adalah",
+        "f": 293,
+        "e": 302
+      },
+      {
+        "t": "seorang",
+        "f": 302,
+        "e": 315
+      },
+      {
+        "t": "trader.",
+        "f": 315,
+        "e": 329,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 337,
+    "to": 370,
+    "text": "Dia menggunakan leverage",
+    "words": [
+      {
+        "t": "Dia",
+        "f": 339,
+        "e": 348
+      },
+      {
+        "t": "menggunakan",
+        "f": 348,
+        "e": 362
+      },
+      {
+        "t": "leverage",
+        "f": 362,
+        "e": 372,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 370,
+    "to": 419,
+    "text": "untuk memperbesar keuntungan.",
+    "words": [
+      {
+        "t": "untuk",
+        "f": 372,
+        "e": 382
+      },
+      {
+        "t": "memperbesar",
+        "f": 382,
+        "e": 401
+      },
+      {
+        "t": "keuntungan.",
+        "f": 401,
+        "e": 417
+      }
+    ]
+  },
+  {
+    "from": 432,
+    "to": 452,
+    "text": "Kemarin dia merasa",
+    "words": [
+      {
+        "t": "Kemarin",
+        "f": 432,
+        "e": 442
+      },
+      {
+        "t": "dia",
+        "f": 442,
+        "e": 445
+      },
+      {
+        "t": "merasa",
+        "f": 445,
+        "e": 454
+      }
+    ]
+  },
+  {
+    "from": 452,
+    "to": 484,
+    "text": "sudah membaca arah pasar",
+    "words": [
+      {
+        "t": "sudah",
+        "f": 454,
+        "e": 459
+      },
+      {
+        "t": "membaca",
+        "f": 459,
+        "e": 472
+      },
+      {
+        "t": "arah",
+        "f": 472,
+        "e": 480
+      },
+      {
+        "t": "pasar",
+        "f": 480,
+        "e": 486
+      }
+    ]
+  },
+  {
+    "from": 484,
+    "to": 506,
+    "text": "dengan benar.",
+    "words": [
+      {
+        "t": "dengan",
+        "f": 486,
+        "e": 494,
+        "k": 1
+      },
+      {
+        "t": "benar.",
+        "f": 494,
+        "e": 505,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 520,
+    "to": 587,
+    "text": "Hari ini, bukan cuma keuntungannya yang hilang.",
+    "words": [
+      {
+        "t": "Hari",
+        "f": 520,
+        "e": 526
+      },
+      {
+        "t": "ini,",
+        "f": 526,
+        "e": 532
+      },
+      {
+        "t": "bukan",
+        "f": 532,
+        "e": 539
+      },
+      {
+        "t": "cuma",
+        "f": 539,
+        "e": 549
+      },
+      {
+        "t": "keuntungannya",
+        "f": 549,
+        "e": 568
+      },
+      {
+        "t": "yang",
+        "f": 568,
+        "e": 572
+      },
+      {
+        "t": "hilang.",
+        "f": 572,
+        "e": 583
+      }
+    ]
+  },
+  {
+    "from": 587,
+    "to": 619,
+    "text": "Posisi trading-nya",
+    "words": [
+      {
+        "t": "Posisi",
+        "f": 589,
+        "e": 605
+      },
+      {
+        "t": "trading-nya",
+        "f": 605,
+        "e": 621
+      }
+    ]
+  },
+  {
+    "from": 619,
+    "to": 659,
+    "text": "bahkan ditutup paksa.",
+    "words": [
+      {
+        "t": "bahkan",
+        "f": 621,
+        "e": 632
+      },
+      {
+        "t": "ditutup",
+        "f": 632,
+        "e": 645,
+        "k": 1
+      },
+      {
+        "t": "paksa.",
+        "f": 645,
+        "e": 659,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 673,
+    "to": 696,
+    "text": "Dalam satu hari,",
+    "words": [
+      {
+        "t": "Dalam",
+        "f": 673,
+        "e": 679
+      },
+      {
+        "t": "satu",
+        "f": 679,
+        "e": 686
+      },
+      {
+        "t": "hari,",
+        "f": 686,
+        "e": 693
+      }
+    ]
+  },
+  {
+    "from": 696,
+    "to": 754,
+    "text": "sekitar US$1,8 miliar",
+    "words": [
+      {
+        "t": "sekitar",
+        "f": 698,
+        "e": 705
+      },
+      {
+        "t": "US$1,8 miliar",
+        "f": 705,
+        "e": 756,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 754,
+    "to": 813,
+    "text": "posisi long Bitcoin dilikuidasi.",
+    "words": [
+      {
+        "t": "posisi",
+        "f": 756,
+        "e": 769
+      },
+      {
+        "t": "long",
+        "f": 769,
+        "e": 774
+      },
+      {
+        "t": "Bitcoin",
+        "f": 774,
+        "e": 786
+      },
+      {
+        "t": "dilikuidasi.",
+        "f": 786,
+        "e": 794
+      }
+    ]
+  },
+  {
+    "from": 826,
+    "to": 888,
+    "text": "Orang kedua adalah investor jangka panjang.",
+    "words": [
+      {
+        "t": "Orang",
+        "f": 826,
+        "e": 834
+      },
+      {
+        "t": "kedua",
+        "f": 834,
+        "e": 842
+      },
+      {
+        "t": "adalah",
+        "f": 842,
+        "e": 847
+      },
+      {
+        "t": "investor",
+        "f": 847,
+        "e": 857,
+        "k": 1
+      },
+      {
+        "t": "jangka",
+        "f": 857,
+        "e": 870
+      },
+      {
+        "t": "panjang.",
+        "f": 870,
+        "e": 883,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 888,
+    "to": 928,
+    "text": "Dia sudah memegang Bitcoin",
+    "words": [
+      {
+        "t": "Dia",
+        "f": 890,
+        "e": 902
+      },
+      {
+        "t": "sudah",
+        "f": 902,
+        "e": 907
+      },
+      {
+        "t": "memegang",
+        "f": 907,
+        "e": 919
+      },
+      {
+        "t": "Bitcoin",
+        "f": 919,
+        "e": 930
+      }
+    ]
+  },
+  {
+    "from": 928,
+    "to": 966,
+    "text": "selama beberapa tahun.",
+    "words": [
+      {
+        "t": "selama",
+        "f": 930,
+        "e": 942
+      },
+      {
+        "t": "beberapa",
+        "f": 942,
+        "e": 954
+      },
+      {
+        "t": "tahun.",
+        "f": 954,
+        "e": 962
+      }
+    ]
+  },
+  {
+    "from": 980,
+    "to": 1023,
+    "text": "Ketika melihat harga jatuh,",
+    "words": [
+      {
+        "t": "Ketika",
+        "f": 980,
+        "e": 990
+      },
+      {
+        "t": "melihat",
+        "f": 990,
+        "e": 1002
+      },
+      {
+        "t": "harga",
+        "f": 1002,
+        "e": 1010
+      },
+      {
+        "t": "jatuh,",
+        "f": 1010,
+        "e": 1024
+      }
+    ]
+  },
+  {
+    "from": 1023,
+    "to": 1082,
+    "text": "dia tidak langsung berpikir untuk menjual.",
+    "words": [
+      {
+        "t": "dia",
+        "f": 1025,
+        "e": 1030
+      },
+      {
+        "t": "tidak",
+        "f": 1030,
+        "e": 1037
+      },
+      {
+        "t": "langsung",
+        "f": 1037,
+        "e": 1047
+      },
+      {
+        "t": "berpikir",
+        "f": 1047,
+        "e": 1061
+      },
+      {
+        "t": "untuk",
+        "f": 1061,
+        "e": 1065
+      },
+      {
+        "t": "menjual.",
+        "f": 1065,
+        "e": 1080
+      }
+    ]
+  },
+  {
+    "from": 1082,
+    "to": 1114,
+    "text": "Justru dia bertanya:",
+    "words": [
+      {
+        "t": "Justru",
+        "f": 1084,
+        "e": 1093
+      },
+      {
+        "t": "dia",
+        "f": 1093,
+        "e": 1097
+      },
+      {
+        "t": "bertanya:",
+        "f": 1097,
+        "e": 1109
+      }
+    ]
+  },
+  {
+    "from": 1127,
+    "to": 1171,
+    "text": "\"Apakah alasan gue membeli Bitcoin",
+    "words": [
+      {
+        "t": "\"Apakah",
+        "f": 1127,
+        "e": 1137
+      },
+      {
+        "t": "alasan",
+        "f": 1137,
+        "e": 1148
+      },
+      {
+        "t": "gue",
+        "f": 1148,
+        "e": 1153
+      },
+      {
+        "t": "membeli",
+        "f": 1153,
+        "e": 1165
+      },
+      {
+        "t": "Bitcoin",
+        "f": 1165,
+        "e": 1173
+      }
+    ]
+  },
+  {
+    "from": 1171,
+    "to": 1197,
+    "text": "masih berlaku?\"",
+    "words": [
+      {
+        "t": "masih",
+        "f": 1173,
+        "e": 1180,
+        "k": 1
+      },
+      {
+        "t": "berlaku?\"",
+        "f": 1180,
+        "e": 1194,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 1210,
+    "to": 1227,
+    "text": "Karena buat dia,",
+    "words": [
+      {
+        "t": "Karena",
+        "f": 1210,
+        "e": 1215
+      },
+      {
+        "t": "buat",
+        "f": 1215,
+        "e": 1221
+      },
+      {
+        "t": "dia,",
+        "f": 1221,
+        "e": 1229
+      }
+    ]
+  },
+  {
+    "from": 1227,
+    "to": 1278,
+    "text": "harga turun bukan otomatis berarti",
+    "words": [
+      {
+        "t": "harga",
+        "f": 1229,
+        "e": 1241
+      },
+      {
+        "t": "turun",
+        "f": 1241,
+        "e": 1250
+      },
+      {
+        "t": "bukan",
+        "f": 1250,
+        "e": 1255
+      },
+      {
+        "t": "otomatis",
+        "f": 1255,
+        "e": 1270
+      },
+      {
+        "t": "berarti",
+        "f": 1270,
+        "e": 1280
+      }
+    ]
+  },
+  {
+    "from": 1278,
+    "to": 1315,
+    "text": "fundamentalnya berubah.",
+    "words": [
+      {
+        "t": "fundamentalnya",
+        "f": 1280,
+        "e": 1301,
+        "k": 1
+      },
+      {
+        "t": "berubah.",
+        "f": 1301,
+        "e": 1313,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 1328,
+    "to": 1344,
+    "text": "Orang ketiga",
+    "words": [
+      {
+        "t": "Orang",
+        "f": 1328,
+        "e": 1336
+      },
+      {
+        "t": "ketiga",
+        "f": 1336,
+        "e": 1346
+      }
+    ]
+  },
+  {
+    "from": 1344,
+    "to": 1392,
+    "text": "bahkan belum pernah membeli Bitcoin.",
+    "words": [
+      {
+        "t": "bahkan",
+        "f": 1346,
+        "e": 1355
+      },
+      {
+        "t": "belum",
+        "f": 1355,
+        "e": 1359,
+        "k": 1
+      },
+      {
+        "t": "pernah",
+        "f": 1359,
+        "e": 1367,
+        "k": 1
+      },
+      {
+        "t": "membeli",
+        "f": 1367,
+        "e": 1378
+      },
+      {
+        "t": "Bitcoin.",
+        "f": 1378,
+        "e": 1384
+      }
+    ]
+  },
+  {
+    "from": 1405,
+    "to": 1437,
+    "text": "Dia melihat harga sekitar",
+    "words": [
+      {
+        "t": "Dia",
+        "f": 1405,
+        "e": 1410
+      },
+      {
+        "t": "melihat",
+        "f": 1410,
+        "e": 1420
+      },
+      {
+        "t": "harga",
+        "f": 1420,
+        "e": 1430
+      },
+      {
+        "t": "sekitar",
+        "f": 1430,
+        "e": 1439
+      }
+    ]
+  },
+  {
+    "from": 1437,
+    "to": 1478,
+    "text": "US$44.700",
+    "words": [
+      {
+        "t": "US$44.700",
+        "f": 1439,
+        "e": 1480,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 1478,
+    "to": 1513,
+    "text": "dan berpikir:",
+    "words": [
+      {
+        "t": "dan",
+        "f": 1480,
+        "e": 1496
+      },
+      {
+        "t": "berpikir:",
+        "f": 1496,
+        "e": 1515
+      }
+    ]
+  },
+  {
+    "from": 1513,
+    "to": 1558,
+    "text": "\"Wah, ini kesempatan masuk.\"",
+    "words": [
+      {
+        "t": "\"Wah,",
+        "f": 1515,
+        "e": 1521
+      },
+      {
+        "t": "ini",
+        "f": 1521,
+        "e": 1534
+      },
+      {
+        "t": "kesempatan",
+        "f": 1534,
+        "e": 1549,
+        "k": 1
+      },
+      {
+        "t": "masuk.\"",
+        "f": 1549,
+        "e": 1555
+      }
+    ]
+  },
+  {
+    "from": 1572,
+    "to": 1644,
+    "text": "Tapi kemudian dia sadar satu hal.",
+    "words": [
+      {
+        "t": "Tapi",
+        "f": 1572,
+        "e": 1577
+      },
+      {
+        "t": "kemudian",
+        "f": 1577,
+        "e": 1591
+      },
+      {
+        "t": "dia",
+        "f": 1591,
+        "e": 1597
+      },
+      {
+        "t": "sadar",
+        "f": 1597,
+        "e": 1608
+      },
+      {
+        "t": "satu",
+        "f": 1608,
+        "e": 1614
+      },
+      {
+        "t": "hal.",
+        "f": 1614,
+        "e": 1622
+      }
+    ]
+  },
+  {
+    "from": 1644,
+    "to": 1711,
+    "text": "Kalau harga sudah turun 16%,",
+    "words": [
+      {
+        "t": "Kalau",
+        "f": 1646,
+        "e": 1653
+      },
+      {
+        "t": "harga",
+        "f": 1653,
+        "e": 1665
+      },
+      {
+        "t": "sudah",
+        "f": 1665,
+        "e": 1672
+      },
+      {
+        "t": "turun",
+        "f": 1672,
+        "e": 1683
+      },
+      {
+        "t": "16%,",
+        "f": 1683,
+        "e": 1709,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 1711,
+    "to": 1744,
+    "text": "siapa yang menjamin besok",
+    "words": [
+      {
+        "t": "siapa",
+        "f": 1713,
+        "e": 1721
+      },
+      {
+        "t": "yang",
+        "f": 1721,
+        "e": 1725
+      },
+      {
+        "t": "menjamin",
+        "f": 1725,
+        "e": 1734
+      },
+      {
+        "t": "besok",
+        "f": 1734,
+        "e": 1746
+      }
+    ]
+  },
+  {
+    "from": 1744,
+    "to": 1788,
+    "text": "nggak turun 16% lagi?",
+    "words": [
+      {
+        "t": "nggak",
+        "f": 1746,
+        "e": 1750
+      },
+      {
+        "t": "turun",
+        "f": 1750,
+        "e": 1759
+      },
+      {
+        "t": "16%",
+        "f": 1759,
+        "e": 1779,
+        "k": 1
+      },
+      {
+        "t": "lagi?",
+        "f": 1779,
+        "e": 1785
+      }
+    ]
+  },
+  {
+    "from": 1801,
+    "to": 1812,
+    "text": "Tiga orang.",
+    "words": [
+      {
+        "t": "Tiga",
+        "f": 1801,
+        "e": 1806
+      },
+      {
+        "t": "orang.",
+        "f": 1806,
+        "e": 1814
+      }
+    ]
+  },
+  {
+    "from": 1812,
+    "to": 1833,
+    "text": "Satu aset.",
+    "words": [
+      {
+        "t": "Satu",
+        "f": 1814,
+        "e": 1824
+      },
+      {
+        "t": "aset.",
+        "f": 1824,
+        "e": 1835
+      }
+    ]
+  },
+  {
+    "from": 1833,
+    "to": 1861,
+    "text": "Satu kejadian.",
+    "words": [
+      {
+        "t": "Satu",
+        "f": 1835,
+        "e": 1841
+      },
+      {
+        "t": "kejadian.",
+        "f": 1841,
+        "e": 1856
+      }
+    ]
+  },
+  {
+    "from": 1875,
+    "to": 1908,
+    "text": "Tapi yang membedakan mereka",
+    "words": [
+      {
+        "t": "Tapi",
+        "f": 1875,
+        "e": 1885
+      },
+      {
+        "t": "yang",
+        "f": 1885,
+        "e": 1889
+      },
+      {
+        "t": "membedakan",
+        "f": 1889,
+        "e": 1903
+      },
+      {
+        "t": "mereka",
+        "f": 1903,
+        "e": 1910
+      }
+    ]
+  },
+  {
+    "from": 1908,
+    "to": 1971,
+    "text": "bukan seberapa pintar membaca grafik,",
+    "words": [
+      {
+        "t": "bukan",
+        "f": 1910,
+        "e": 1920
+      },
+      {
+        "t": "seberapa",
+        "f": 1920,
+        "e": 1934
+      },
+      {
+        "t": "pintar",
+        "f": 1934,
+        "e": 1946
+      },
+      {
+        "t": "membaca",
+        "f": 1946,
+        "e": 1959
+      },
+      {
+        "t": "grafik,",
+        "f": 1959,
+        "e": 1973
+      }
+    ]
+  },
+  {
+    "from": 1971,
+    "to": 2035,
+    "text": "melainkan seberapa besar risiko",
+    "words": [
+      {
+        "t": "melainkan",
+        "f": 1973,
+        "e": 1996
+      },
+      {
+        "t": "seberapa",
+        "f": 1996,
+        "e": 2009
+      },
+      {
+        "t": "besar",
+        "f": 2009,
+        "e": 2016
+      },
+      {
+        "t": "risiko",
+        "f": 2016,
+        "e": 2037,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 2035,
+    "to": 2076,
+    "text": "yang sanggup mereka tanggung.",
+    "words": [
+      {
+        "t": "yang",
+        "f": 2037,
+        "e": 2042
+      },
+      {
+        "t": "sanggup",
+        "f": 2042,
+        "e": 2054
+      },
+      {
+        "t": "mereka",
+        "f": 2054,
+        "e": 2060
+      },
+      {
+        "t": "tanggung.",
+        "f": 2060,
+        "e": 2075
+      }
+    ]
+  },
+  {
+    "from": 2089,
+    "to": 2141,
+    "text": "Jadi, saat Bitcoin jatuh,",
+    "words": [
+      {
+        "t": "Jadi,",
+        "f": 2089,
+        "e": 2095
+      },
+      {
+        "t": "saat",
+        "f": 2095,
+        "e": 2104
+      },
+      {
+        "t": "Bitcoin",
+        "f": 2104,
+        "e": 2115
+      },
+      {
+        "t": "jatuh,",
+        "f": 2115,
+        "e": 2140
+      }
+    ]
+  },
+  {
+    "from": 2141,
+    "to": 2189,
+    "text": "lo sebenarnya ada di posisi yang mana?",
+    "words": [
+      {
+        "t": "lo",
+        "f": 2143,
+        "e": 2148
+      },
+      {
+        "t": "sebenarnya",
+        "f": 2148,
+        "e": 2157
+      },
+      {
+        "t": "ada",
+        "f": 2157,
+        "e": 2161
+      },
+      {
+        "t": "di",
+        "f": 2161,
+        "e": 2164
+      },
+      {
+        "t": "posisi",
+        "f": 2164,
+        "e": 2176
+      },
+      {
+        "t": "yang",
+        "f": 2176,
+        "e": 2180,
+        "k": 1
+      },
+      {
+        "t": "mana?",
+        "f": 2180,
+        "e": 2186,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 2202,
+    "to": 2246,
+    "text": "Orang yang terpaksa menjual?",
+    "words": [
+      {
+        "t": "Orang",
+        "f": 2202,
+        "e": 2208
+      },
+      {
+        "t": "yang",
+        "f": 2208,
+        "e": 2214
+      },
+      {
+        "t": "terpaksa",
+        "f": 2214,
+        "e": 2228,
+        "k": 1
+      },
+      {
+        "t": "menjual?",
+        "f": 2228,
+        "e": 2240,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 2246,
+    "to": 2275,
+    "text": "Orang yang masih percaya?",
+    "words": [
+      {
+        "t": "Orang",
+        "f": 2248,
+        "e": 2253
+      },
+      {
+        "t": "yang",
+        "f": 2253,
+        "e": 2259
+      },
+      {
+        "t": "masih",
+        "f": 2259,
+        "e": 2264,
+        "k": 1
+      },
+      {
+        "t": "percaya?",
+        "f": 2264,
+        "e": 2277,
+        "k": 1
+      }
+    ]
+  },
+  {
+    "from": 2275,
+    "to": 2314,
+    "text": "Atau orang yang sedang",
+    "words": [
+      {
+        "t": "Atau",
+        "f": 2277,
+        "e": 2293
+      },
+      {
+        "t": "orang",
+        "f": 2293,
+        "e": 2301
+      },
+      {
+        "t": "yang",
+        "f": 2301,
+        "e": 2307
+      },
+      {
+        "t": "sedang",
+        "f": 2307,
+        "e": 2316
+      }
+    ]
+  },
+  {
+    "from": 2314,
+    "to": 2342,
+    "text": "menunggu kesempatan?",
+    "words": [
+      {
+        "t": "menunggu",
+        "f": 2316,
+        "e": 2326,
+        "k": 1
+      },
+      {
+        "t": "kesempatan?",
+        "f": 2326,
+        "e": 2340,
+        "k": 1
+      }
+    ]
+  }
+];
