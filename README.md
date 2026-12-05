@@ -240,6 +240,24 @@ Skenario hipotesis, bukan prediksi atau saran investasi (label "BUKAN SARAN INVE
 
 Properti baru: `src/environment/BitcoinProps.tsx` (koin "B" generik tanpa logo, mesin tambang, grafik anjlok, emas batangan, toples).
 
+## Video: "Bitcoin Jatuh, Tapi Tiga Orang Ini Melihat Hal yang Berbeda" (80 detik, kartun 3D, naskah dari user)
+
+Hasil jadi: [`out/btcpov.mp4`](out/btcpov.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
+[`scripts/narasi/btcpov-copy.md`](scripts/narasi/btcpov-copy.md). Naskah dari user (tiga sudut pandang saat Bitcoin
+turun ±16 % pada 4-5 Des 2026); hanya satu angka diubah: "US$1,84 miliar" menjadi "sekitar US$1,8 miliar" (CoinGlass).
+
+| Adegan | Isi |
+|---|---|
+| 1-2. Hook | Layar raksasa di kota malam: grafik merah "-16%"; tiga tokoh menatap layar yang sama |
+| 3-6. Trader | Kamar trader: tuas leverage, kilas balik amber grafik hijau, koin ambruk, deretan meja memerah seperti domino ("US$1,8 miliar") |
+| 7-10. Investor | Bapak di teras senja dengan teh; kamera memotong ke akar pohon; daun gugur, batang tetap |
+| 11-13. Pemula | Mahasiswi di taman: "US$44.700"; berdiri di ujung tangga yang terus turun ke gelap |
+| 14-15. Gambaran besar | Tiga tokoh, satu koin, satu layar; peti "risiko" jatuh ke tiap tokoh dengan ukuran berbeda |
+| 16-17. Penutup | Kamera dari atas; sorot lampu berpindah ke tiap tokoh |
+
+Properti baru (di file adegan): layar grafik kanvas (mode merah/hijau, coretan), tumpukan koin yang ambruk, tuas,
+koin Bitcoin besar, akar dan daun berguguran, tangga, sorot lampu.
+
 ## Video: "Suntik Reta: Labelnya Bilang Bukan untuk Manusia" (59 detik, kartun 3D, topik viral, kesehatan)
 
 Hasil jadi: [`out/reta.mp4`](out/reta.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
