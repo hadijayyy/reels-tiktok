@@ -240,6 +240,24 @@ Skenario hipotesis, bukan prediksi atau saran investasi (label "BUKAN SARAN INVE
 
 Properti baru: `src/environment/BitcoinProps.tsx` (koin "B" generik tanpa logo, mesin tambang, grafik anjlok, emas batangan, toples).
 
+## Video: "Memento Mori: Kalau Hari Ini Hari Terakhir?" (73 detik, kartun 3D, dialog dua suara, naskah dari user)
+
+Hasil jadi: [`out/mementomori.mp4`](out/mementomori.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:
+[`scripts/narasi/mementomori-copy.md`](scripts/narasi/mementomori-copy.md). Naskah dialog dari user, kata tidak diubah.
+Dua suara (`[suara=2]` di naskah): Teman 1 rendah dan tenang, Teman 2 lebih tinggi.
+
+| Adegan | Isi |
+|---|---|
+| 1-3. Hook | Atap kos malam: Teman 1 bertanya "hari terakhir"; Teman 2 tersedak kopi, "belum gajian udah disuruh mati" |
+| 4-5. Bayangan | Kantor amber: bos marah, rapat lenyap; papan target turun; notifikasi HP hilang satu per satu |
+| 6-7. Yang hilang | Orang tua menunggu di teras senja dengan kursi kosong; tawa di warung; surat yang tak pernah dikirim |
+| 8-12. Kesadaran | Jam pasir raksasa hampir habis; telepon "Ibu" ditolak; dua teman ngambek; gitar berdebu; jalan yang putus di jurang |
+| 13-14. Memento Mori | Arak-arakan Romawi, pelayan berbisik di belakang jenderal; lilin memendek lalu padam |
+| 15-17. Penutup | Atap saat fajar; Teman 2 menelepon "Ibu" |
+
+Properti baru (di file adegan): jam pasir dengan pasir yang mengalir, gitar, lilin yang memendek, layar HP kanvas
+(notifikasi, panggilan masuk/keluar), papan target, atap kos dengan jemuran.
+
 ## Video: "Bitcoin Jatuh, Tapi Tiga Orang Ini Melihat Hal yang Berbeda" (80 detik, kartun 3D, naskah dari user)
 
 Hasil jadi: [`out/btcpov.mp4`](out/btcpov.mp4). Naskah, caption, hashtag, teks cover dan tabel sumber:

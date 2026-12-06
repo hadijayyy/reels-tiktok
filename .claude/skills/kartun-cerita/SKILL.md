@@ -42,6 +42,11 @@ Sebutkan pilihan itu di laporan akhir. Bahasa Indonesia santai, tanpa logo/merek
    **tunjukkan naskah + sumber ke user dan tunggu OK** (satu-satunya gerbang; setelah OK langsung kerjakan sampai jadi).
 3. **Narasi di latar belakang** (bagian 3 di `stickman-video`): `PYTHONPATH=../VoiceStudio python scripts/make_narration.py <slug>`.
    Formula B/C butuh tempo cepat: coba `--voice "male, young adult" --speed 0.9` dulu satu baris.
+   **Dialog dua tokoh**: tandai baris tokoh kedua dengan `[suara=2]` di akhir baris (tanpa tanda = tokoh 1), lalu
+   `--voice "male, young adult, low pitch" --voice2 "male, young adult, high pitch"`. Baris pertama tiap tokoh merancang
+   suaranya, baris lain tokoh itu mengkloningnya; `SPEAKERS` di file timing mencatat siapa bicara per adegan.
+   Di close-up satu tokoh yang duduk berdampingan, sembunyikan tokoh sebelahnya (`opacity={0}`): kepala kartun lebar
+   ±0,6 m, separuhnya akan tampak di tepi layar (contoh: `src/scenes/MementoMori.tsx`).
 4. **Sambil menunggu: tulis adegan** (bagian 2 di bawah) dan `npm run typecheck`. Jangan render still sebelum timing asli ada.
 5. **Probe dulu, berulang sampai bersih** (detik, tanpa WebGL):
    `GL=swangle node scripts/check_layout.mjs <Id> <slug> --probe-only` (di PC dengan GPU: `GL=angle`).
