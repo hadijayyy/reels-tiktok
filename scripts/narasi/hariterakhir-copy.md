@@ -2,7 +2,7 @@
 
 Naskah dari user: faceless voiceover, POV "lo", narator = teman sebelah meja yang tegas dan nggak basa-basi.
 Gaya: `kartun` 3D dari sudut pandang orang pertama (tangan kartun, meja, HP, kopi), tanpa wajah narator.
-Suara: OmniVoice (VoiceStudio), suara buatan "male, young adult", `--speed 0.92`.
+Suara: OmniVoice (VoiceStudio), suara buatan "male, young adult", `--speed 0.78` (lebih pelan supaya jeda dan tekanannya terasa).
 
 Ciri khas yang dijaga:
 

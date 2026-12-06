@@ -368,8 +368,8 @@ const clockAt = (g: number) => {
   // the last scene reaches 23:59 a second before the voice ends and stops there
   const span = last ? Math.max(1, s.len - 120) : s.len;
   const k = clamp01((g - s.from) / span);
-  const min = Math.floor(c.fast ? lerp(c.a, c.b, k) : lerp(c.a, c.b, k * 0.999 + 0.0005));
   const stopped = c.freeze || (last && k >= 1);
+  const min = last && k >= 1 ? c.b : Math.floor(c.fast ? lerp(c.a, c.b, k) : lerp(c.a, c.b, k * 0.999 + 0.0005));
   return {min, stopped, freeze: !!c.freeze};
 };
 
