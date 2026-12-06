@@ -54,8 +54,8 @@ def main() -> None:
         phrases = [p.strip() for p in body.split("|")]
         if any(not p for p in phrases):
             bad.append(f"baris {n}: ada frasa kosong (tanda | berlebih)")
-        if re.search(r"\[(jeda|take)=", ln) and not re.search(r"\[(jeda|take)=[\d.]+\]\s*$", ln):
-            tips.append(f"baris {n}: [jeda=..]/[take=..] sebaiknya di akhir baris")
+        if re.search(r"\[(jeda|take|suara)=", ln) and not re.search(r"(\[(jeda|take|suara)=[\d.]+\]\s*)+$", ln):
+            tips.append(f"baris {n}: [jeda=..]/[take=..]/[suara=..] sebaiknya di akhir baris")
 
         spoken_words = len(UNIT.sub("x", body).replace("|", " ").replace("*", "").split())
         shown = [re.sub(r"\{([^=}]+)=[^}]+\}", r"\1", p).replace("*", "") for p in phrases]

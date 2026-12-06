@@ -1,0 +1,19 @@
+# Naskah dari user: dialog dua teman tentang Memento Mori. Gaya kartun 3D. Satu baris = satu adegan; | memisahkan frasa caption.
+# [suara=2] = baris diucapkan Teman 2 (suara kedua); tanpa tanda = Teman 1.
+Bro, pernah kepikiran nggak...|gimana kalau hari ini|ternyata *hari terakhir*|kita hidup?
+Anjir, pertanyaan lu.|Belum *gajian*|udah disuruh mati. [suara=2]
+Tapi serius.|Coba bayangin.
+Besok nggak ada lagi *{meeting=miting}*|yang bikin stres.
+Nggak ada lagi *target*|yang harus dikejar.|Nggak ada lagi *notifikasi* kerjaan.
+Tapi juga...|nggak ada lagi kesempatan|buat ketemu *orang tua*,
+ngobrol sama *teman*,|atau bilang sesuatu|yang selama ini|cuma kita *simpan*.
+Kalau dipikir-pikir,|kita tuh *aneh* ya. [suara=2]
+Kita hidup seolah-olah|punya waktu|yang *nggak terbatas*. [suara=2]
+Nunda telepon *orang tua*.|Nunda *minta maaf*. [suara=2]
+Nunda mulai sesuatu|yang sebenarnya|kita *pengen banget*. [suara=2]
+Sibuk mempersiapkan *masa depan*,|sampai lupa|kalau kita bahkan|*belum tentu* sampai ke sana. [suara=2]
+Makanya ada satu filosofi|dari zaman *Romawi*:|*Memento Mori*.
+Ingat,|bahwa suatu hari nanti|kita akan *mati*.
+Bukan supaya kita *takut* hidup,|tapi supaya kita nggak lupa|cara *menghargainya*.
+Karena mungkin|masalah terbesar kita|bukan *takut mati*... [jeda=0.6]
+Tapi terlalu yakin|kalau besok|*pasti masih ada*.
