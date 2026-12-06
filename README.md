@@ -286,6 +286,26 @@ tabel sumber: [`scripts/narasi/leverage-copy.md`](scripts/narasi/leverage-copy.m
 | 13-14. Manajemen risiko | Dua pendaki tebing, satu bertali; keduanya tergelincir, yang bertali tergantung aman, yang lain jatuh |
 | 15-16. Penutup | Kembali ke meja: panah naik dan turun; "kalau prediksi lo salah?" dengan keringat dingin |
 
+## Video: "Gimana Kalau Hari Ini Hari Terakhirmu?" (56 detik, kartun 3D, POV, pengembangan diri)
+
+Hasil jadi: [`out/hariterakhir.mp4`](out/hariterakhir.mp4). Naskah dari user (faceless VO, narator = teman sebelah
+meja yang tegas), caption, hashtag, teks cover dan sumber: [`scripts/narasi/hariterakhir-copy.md`](scripts/narasi/hariterakhir-copy.md).
+Suara buatan OmniVoice ("male, young adult", `--speed 0.78`), render `--hq`. Komposisi `HariTerakhir`.
+Semua dari sudut pandang orang pertama (tangan, meja, HP, kopi), tanpa wajah narator. Ciri khas: jam digital merah
+di pojok kiri atas berjalan dari 07:00 ke 23:59 (melompat cepat saat meeting, membeku 2 detik saat telepon ditolak,
+berhenti di 23:59), kopi yang makin dingin, dan kata NANTI berwarna merah di caption (kata berbintang yang ditulis
+huruf besar semua diwarnai merah oleh `CaptionTrack`). Audio latar dibuat `scripts/make_hariterakhir_sfx.py`
+dari timing narasi: alarm, tik jam, dengung, getar HP, piano, musik hangat.
+
+| Adegan | Isi |
+|---|---|
+| 1-2. Hook (07:00) | Alarm HP berbunyi di samping kopi yang baru diseduh; tangan mengangkat HP: 47 notifikasi, chat kantor terbuka |
+| 3-5. Pengalaman (07:40) | Tangan narator mengetik, HP-nya menyala; kilas balik amber: Dimas bilang "Santai, NANTI abis Q4"; kursi kosong dengan lanyard bergoyang |
+| 6-8. Kritik halus (09:30) | Layar meeting "quick sync" dengan timer, slide "Dilihat klien: 0 kali"; jam melompat cepat; kopi berhenti berasap |
+| 9-11. Peak (12:30) | HP bergetar "Mama", jari menggeser tolak; balon "NANTI gua telepon balik."; semua suara hilang, jam membeku, gambar memudar kelabu |
+| 12-13. Memento mori (17:45) | Macet senja, lalu wajah lelah di jendela mobil dengan kopi dingin di dashboard; piano pelan |
+| 14-16. Ending (23:50) | Meja rumah malam: HP diangkat, "Memanggil... Mama", tersambung; cangkir baru beruap tipis diangkat; jam berhenti 23:59, teks "Hari ini pasti. Besok belum tentu." |
+
 ## Video: "Pancake Pertama" (14 detik, kartun 3D, pengembangan diri, tanpa narasi)
 
 Hasil jadi: [`out/pancake.mp4`](out/pancake.mp4). Teks layar, caption, hashtag dan teks cover:
