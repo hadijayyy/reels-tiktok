@@ -67,6 +67,8 @@ if (draft) {
   rmSync(dirD, {recursive: true, force: true});
   mkdirSync(dirD, {recursive: true});
   const serveUrl = await bundle({entryPoint: path.resolve("src/index.ts")});
+  // the bundle is a fresh ~300 MB folder in the temp dir each run: remove it when this script ends
+  process.on("exit", () => rmSync(serveUrl, {recursive: true, force: true}));
   const browser = await openBrowser("chrome", {chromiumOptions});
   const inputProps = {draft: true};
   const comp = await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser});
@@ -116,6 +118,8 @@ console.log(`${id}: ${todo.length}/${parts.length} parts, ${frames}/${FRAMES} fr
 const t0 = Date.now();
 if (todo.length) {
   const serveUrl = await bundle({entryPoint: path.resolve("src/index.ts")});
+  // the bundle is a fresh ~300 MB folder in the temp dir each run: remove it when this script ends
+  process.on("exit", () => rmSync(serveUrl, {recursive: true, force: true}));
   const browser = await openBrowser("chrome", {chromiumOptions});
   const inputProps = {};
   const comp = await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser});

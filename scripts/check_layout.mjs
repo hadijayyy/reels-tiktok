@@ -75,6 +75,8 @@ mkdirSync(out, {recursive: true});
 console.log(doProbe ? "bundling once, probe + stills ..." : `bundling once, ${plan.length} stills (scale ${scale}) ...`);
 const t0 = Date.now();
 const serveUrl = await bundle({entryPoint: path.resolve("src/index.ts")});
+// the bundle is a fresh ~300 MB folder in the temp dir each run: remove it when this script ends
+process.on("exit", () => rmSync(serveUrl, {recursive: true, force: true}));
 const inputProps = {narration: null, check: true};
 const browser = await openBrowser("chrome", {chromiumOptions});
 const sceneOf = (f) => scenes.findIndex((s) => f >= s.from && f < s.from + s.len);
