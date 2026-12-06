@@ -8,7 +8,8 @@ import {C, FONT, W} from "../styles/palette";
  * When a cue carries `words` (written by scripts/make_narration.py from the word alignment), the
  * caption is drawn karaoke-style: every word is shown from the start, words not yet spoken are dimmed,
  * the word being spoken is lifted and drawn in the accent colour, and emphasised words (`k`, from
- * *word* in the script or any word with a digit) stay in the accent colour once spoken.
+ * *word* in the script or any word with a digit) stay in the accent colour once spoken. An emphasised word written
+ * in capitals (*{NANTI=nanti}* shows "NANTI") is drawn in red instead, even before it is spoken.
  * Cues without `words` (older timing files) are drawn as plain phrases.
  *
  * Positions are the top edge of the caption block, in 1080 x 1920 frame pixels:
@@ -39,6 +40,9 @@ export const POS_Y = {top: 420, upper: 620, mid: 860, lower: 1380};
 const RISE = 7;   // frames for the rise-in
 const FADE = 6;   // frames for the fade-out
 const ACCENT = C.yellow;
+const ALARM = "#ff3b30";
+/** Emphasised words written in capitals (three letters or more, no lower case) are drawn in red. */
+const isAlarm = (w: CaptionWord) => Boolean(w.k) && !/[a-z]/.test(w.t) && /[A-Z]{3,}/.test(w.t);
 const SHADOW = "0 3px 12px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.95)";
 
 const Word: React.FC<{w: CaptionWord; now: number}> = ({w, now}) => {
@@ -50,8 +54,8 @@ const Word: React.FC<{w: CaptionWord; now: number}> = ({w, now}) => {
       style={{
         display: "inline-block",
         margin: "0 0.14em",
-        color: speaking || (spoken && w.k) ? ACCENT : C.bone,
-        opacity: spoken ? 1 : 0.42,
+        color: isAlarm(w) ? ALARM : speaking || (spoken && w.k) ? ACCENT : C.bone,
+        opacity: spoken ? 1 : isAlarm(w) ? 0.7 : 0.42,
         transform: `translateY(${-lift * 5}px) scale(${1 + lift * 0.08})`,
       }}
     >

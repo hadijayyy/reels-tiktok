@@ -21,6 +21,8 @@ import {ROKET_FRAMES, RoketGagal} from "./scenes/RoketGagal";
 import {BITCOIN_FRAMES, BitcoinNol} from "./scenes/BitcoinNol";
 import {DEMO_FRAMES, KartunDemo} from "./scenes/KartunDemo";
 import {TigaPilotDurian} from "./scenes/Durian";
+import {HariTerakhir} from "./scenes/HariTerakhir";
+import {FRAMES as HARI_FRAMES} from "./scenes/hariterakhirTiming";
 import {LeverageBitcoin} from "./scenes/Leverage";
 import {FRAMES as LEVERAGE_FRAMES} from "./scenes/leverageTiming";
 import {PancakePertama} from "./scenes/Pancake";
@@ -213,6 +215,15 @@ export const Root: React.FC = () => (
       width={W}
       height={H}
       defaultProps={{narration: "audio/jakarta.mp3"}}
+    />
+    <Composition
+      id="HariTerakhir"
+      component={HariTerakhir}
+      durationInFrames={HARI_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{narration: "audio/hariterakhir.mp3"}}
     />
     <Composition
       id="LeverageBitcoin"
