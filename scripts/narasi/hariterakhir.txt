@@ -1,0 +1,24 @@
+# Gimana Kalau Hari Ini Hari Terakhirmu? Naskah dari user (faceless VO, teman sebelah meja). Satu baris = satu shot, | = frasa caption.
+# Kata NANTI ditulis *{NANTI=nanti}*: kata berbintang yang tampil HURUF BESAR diwarnai merah di caption.
+# Hook (07:00)
+{Jam 07.00.=Jam tujuh.}|{POV=Pi O Vi}: hari ini|hari *terakhir* lo.
+Dan tangan lo|udah otomatis|buka {Slack=Slek}.
+# Pengalaman (07:40)
+Gua nggak lagi nakut-nakutin.|Gua sama kayak lo.
+Tiga bulan lalu,|temen satu tim gua, Dimas,|{29=dua puluh sembilan} tahun, bilang:|"Santai, *{NANTI=nanti}* abis {Q4=kiu empat}."
+{Q4-nya=Kiu empat-nya} dateng.|Dimasnya *nggak*. [jeda=0.5]
+# Kritik halus (09:30)
+{Jam 9.=Jam sembilan.}|{Meeting=Miting} "{quick sync=kuik sing}"|*sembilan puluh* menit.
+{Slide=Slaid} yang klien aja|nggak buka.
+Lo yakin ini|yang mau lo kerjain|di jam-jam *terakhir*?
+# Peak (12:30)
+{Jam 12.=Jam dua belas.}|Nyokap telepon.|Lo {reject=rijek}.
+"*{NANTI=nanti}* gua telepon balik." [jeda=0.8]
+Itu kata paling *mahal*|yang pernah lo ucapin.
+# Memento mori (17:45)
+Memento mori|itu bukan nyuruh lo {resign=risain}.
+Cuma ngingetin:|hidup lo punya {deadline=dedlain},|dan itu satu-satunya|yang nggak bisa {di-extend=di-ekstend}.
+# Ending (23:50)
+Sebelum {jam 12 malem=jam dua belas malem}:|telepon nyokap lo.
+Sekarang,|bukan *{NANTI=nanti}*.
+Kopinya masih anget.|*Minum*.
