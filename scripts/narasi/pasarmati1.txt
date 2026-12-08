@@ -1,0 +1,19 @@
+# 30 Hari di Pasar Mati - Episode 1 (Hari 1). Cerita orisinal, POV "kamu". Satu baris = satu shot, | = frasa caption.
+# Gaya visual: kartun 2D kepala bulat, latar kusam, 16:9. Narator pria bariton tenang, tanpa musik.
+# Lokasi A: depan pasar, senja
+Hari pertama di pasar ini,|aturannya cuma satu:|jangan buka {rolling door=roling dor}|setelah gelap.
+# Lokasi B: dalam pasar, lapak kosong
+Bang Jodi menghitung sisa logistik.|Tiga dus mi, dua galon,|satu senter yang mulai redup.
+Mbak Wulan menyalakan radio tua|di atas meja daging yang kosong.
+Jam sepuluh,|radio itu bicara. [jeda=0.5]
+"Jangan bukakan pintu|untuk orang yang datang *sendirian*." [jeda=1.0]
+# Lokasi C: di balik rolling door, malam, hujan di luar
+Jam sebelas,|{rolling door=roling dor} diketuk *tiga kali*.
+"Tolong, Kak.|Aku sendirian." [jeda=0.5]
+Bang Jodi menggeleng.|Mbak Wulan menatapmu.|Kuncinya ada di tanganmu.
+Kamu membuka pintu sejengkal.|Anak itu masuk,|memeluk boneka kelinci.
+# Lokasi D: lapak, anak dan radio
+Bajunya *kering*.|Padahal di luar hujan deras. [jeda=0.8]
+Dia tidak bicara lagi.|Dia cuma memandangi radio.
+Lalu pintu diketuk lagi.|*Tiga kali*. [jeda=0.6]
+"Tolong, Kak.|Aku *sendirian*."
